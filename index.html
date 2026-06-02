@@ -55,6 +55,21 @@
         spatio-temporal structure, peaks, and all.
       </p>
 
+      <div class="hero__signals" aria-hidden="true">
+        <span class="hero__signal">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M4 22h5l3-9 5 14 4-19 3 14h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Peaks</span>
+        </span>
+        <span class="hero__signal">
+          <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="8" cy="16" r="3" fill="currentColor"/><circle cx="17" cy="8" r="3" fill="currentColor"/><circle cx="24" cy="22" r="3" fill="currentColor"/><path d="M10.5 14.4 14.5 9.8M10.8 17.4l10.4 3.2M18.7 10.3l4.7 9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Graphs</span>
+        </span>
+        <span class="hero__signal">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M18 3 7 18h8l-1 11 11-16h-8l1-10Z" fill="currentColor"/></svg>
+          <span>Energy</span>
+        </span>
+      </div>
+
       <div class="hero__links">
         <a class="iconbtn" href="https://github.com/Yuwangzhi" target="_blank" rel="noopener" aria-label="GitHub">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
@@ -73,7 +88,7 @@
 
     <!-- About -->
     <section id="about" class="section reveal">
-      <h2 class="section__title">About</h2>
+      <h2 class="section__title"><span class="section__icon section__icon--about" aria-hidden="true"></span>About</h2>
       <p>
         I am a Ph.D. student in the College of Computer Science and Technology at
         <strong>Tongji University</strong>, advised by Prof.
@@ -92,7 +107,7 @@
 
     <!-- Research interests -->
     <section id="research" class="section reveal">
-      <h2 class="section__title">Research Interests</h2>
+      <h2 class="section__title"><span class="section__icon section__icon--research" aria-hidden="true"></span>Research Interests</h2>
       <ul class="chips" role="list">
         <li>Time Series Forecasting</li>
         <li>Spatio-temporal Data Mining</li>
@@ -105,23 +120,62 @@
 
     <!-- Publications -->
     <section id="publications" class="section reveal">
-      <h2 class="section__title">Publications</h2>
-      <p class="section__note"><span class="dot" aria-hidden="true"></span> Underlined name marks me · ranks follow the CCF recommendation list</p>
+      <h2 class="section__title"><span class="section__icon section__icon--pubs" aria-hidden="true"></span>Publications</h2>
+      <p class="section__note"><span class="dot" aria-hidden="true"></span> Underlined name marks me · ★ marks advisor / supervisor · ranks follow the CCF recommendation list</p>
 
       <ol class="pubs" role="list">
         <!-- 2026 -->
         <li class="pub">
           <div class="pub__year">2026</div>
+          <div class="pub__visual pub__visual--peak" aria-hidden="true">
+            <svg viewBox="0 0 96 96">
+              <path class="pub__visual-grid" d="M18 18v60M38 18v60M58 18v60M78 18v60M14 28h68M14 48h68M14 68h68"/>
+              <path class="pub__visual-line" d="M14 66c10-2 12-10 19-10 8 0 9 12 17 12 12 0 9-42 21-42 7 0 8 21 13 27"/>
+              <circle class="pub__visual-dot" cx="71" cy="26" r="5"/>
+              <path class="pub__visual-bolt" d="M70 12 62 29h8l-3 15 12-22h-8l-1-10Z"/>
+            </svg>
+          </div>
           <div class="pub__body">
             <a class="pub__title" href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">
               PeakFocus: Bridging Peak Localization and Intensity Regression via a Unified Multi-Scale Framework for Electricity Load Forecasting
             </a>
-            <p class="pub__authors"><u>Wangzhi Yu</u>, Peng Zhu, Qing Zhao, Yiwen Jiang, Dawei Cheng</p>
+            <p class="pub__authors"><span class="pub-author pub-author--me">Wangzhi Yu</span>, Peng Zhu, Qing Zhao, Yiwen Jiang, <span class="pub-author pub-author--advisor">Dawei Cheng</span></p>
             <p class="pub__venue"><em>arXiv preprint</em> arXiv:2605.21550</p>
+            <p class="pub__advisor">Advisor: Dawei Cheng</p>
             <div class="pub__tags">
               <span class="tag tag--first">First author</span>
               <span class="tag">Preprint</span>
             </div>
+            <details class="pub__details">
+              <summary>Abstract, keywords &amp; method flow</summary>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--abstract">Abstract</h3>
+                <p class="pub__abstract">
+                  Electricity load peak forecasting (ELPF), simultaneously predicting peak timing and intensity, is a prerequisite for effective grid scheduling and risk management. However, existing methods face three limitations. First, they adopt a two-stage predict-then-locate paradigm, which severs the link between temporal localization and intensity regression. Second, they still struggle with the multi-scale representation conflict, leading to peak misjudgment and timing misalignment. Third, the lack of explicit peak timing context during intensity regression causes intensity smoothing because predictions are dominated by global smoothing trends. To address these limitations, we propose PeakFocus, a unified framework for ELPF. (i) A Unified Peak-Aware Pipeline (UPAP) utilizes a triple hybrid loss to jointly supervise temporal localization and intensity regression, alongside a tolerance-based evaluation protocol. (ii) A Multi-Scale Mixing Peak Locator (MSM-PL) exploits coarse-grained features to mitigate peak misjudgment caused by local fluctuations, and injects them into fine-grained features via a cascade mechanism to resolve timing misalignment. (iii) A Location-Aware Decoder (LAD) injects peak timing context into the intensity regression process, providing explicit guidance to counteract intensity smoothing and improve peak intensity estimation. Extensive experiments on the public Electricity (ELC) dataset and our industrial-scale World Large-scale Electricity Load (WLEL) dataset show that PeakFocus outperforms baselines in both timing precision and intensity estimation.
+                </p>
+              </section>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--keywords">Keywords</h3>
+              <ul class="pub__keywords" role="list" aria-label="PeakFocus keywords">
+                <li>Electricity load peak forecasting</li>
+                <li>Peak localization</li>
+                <li>Intensity regression</li>
+                  <li>Unified peak-aware pipeline</li>
+                <li>Multi-scale mixing</li>
+                <li>Location-aware decoding</li>
+              </ul>
+              </section>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--flow">Method flow</h3>
+              <ol class="pub__flow" aria-label="PeakFocus method flow">
+                <li>Historical load series</li>
+                <li>Unified peak-aware pipeline</li>
+                <li>Multi-scale mixing peak locator</li>
+                <li>Location-aware decoder</li>
+                <li>Peak timing + intensity</li>
+              </ol>
+              </section>
+            </details>
             <div class="pub__links">
               <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">arXiv</a>
               <a href="https://arxiv.org/pdf/2605.21550" target="_blank" rel="noopener">PDF</a>
@@ -132,16 +186,59 @@
         <!-- 2024 -->
         <li class="pub">
           <div class="pub__year">2024</div>
+          <div class="pub__visual pub__visual--graph" aria-hidden="true">
+            <svg viewBox="0 0 96 96">
+              <path class="pub__visual-grid" d="M22 28 48 16l28 17M22 28v34l26 18 28-18V33M22 62l26-17 28 17M48 16v29M48 45v35"/>
+              <circle class="pub__visual-node" cx="22" cy="28" r="7"/>
+              <circle class="pub__visual-node" cx="48" cy="16" r="7"/>
+              <circle class="pub__visual-node" cx="76" cy="33" r="7"/>
+              <circle class="pub__visual-node" cx="22" cy="62" r="7"/>
+              <circle class="pub__visual-node" cx="48" cy="45" r="7"/>
+              <circle class="pub__visual-node" cx="76" cy="62" r="7"/>
+              <circle class="pub__visual-dot" cx="48" cy="80" r="7"/>
+            </svg>
+          </div>
           <div class="pub__body">
             <a class="pub__title" href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">
               Interactive dynamic diffusion graph convolutional network for traffic flow prediction
             </a>
-            <p class="pub__authors">Shixin Zhang, <u>Wangzhi Yu</u>, Wenyu Zhang</p>
+            <p class="pub__authors"><span class="pub-author pub-author--advisor">Shuai Zhang</span>, <span class="pub-author pub-author--me">Wangzhi Yu</span>, Wenyu Zhang</p>
             <p class="pub__venue"><em>Information Sciences</em>, vol. 677, 120938</p>
+            <p class="pub__advisor">Advisor: Shuai Zhang</p>
             <div class="pub__tags">
               <span class="tag tag--ccfb">CCF-B</span>
               <span class="tag tag--cite">20 citations</span>
             </div>
+            <details class="pub__details">
+              <summary>Abstract, keywords &amp; method flow</summary>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--abstract">Abstract</h3>
+                <p class="pub__abstract">
+                  Capturing the temporal and spatial features, and the spatiotemporal correlations in traffic networks is the essential task for accurate traffic flow prediction. Although most existing models have explored the temporal features deeply, the periodicity and dynamics of diffusion signals in spatial features are neglected. Besides, most previous methods cannot capture the heterogeneous spatiotemporal correlations of traffic sequences. In order to tackle the above two issues, a novel deep learning-based model called interactive dynamic diffusion graph convolutional network is proposed to realize accurate traffic flow prediction. Firstly, a new periodic and dynamic diffusion graph convolutional network is proposed to extract the periodicity and dynamics of diffusion signals in spatial features. Secondly, a new spatiotemporal interactive dynamic graph generator is proposed to generate a spatiotemporal dynamic graph through a spatiotemporal interactive operation, and it can comprehensively capture the heterogeneous spatiotemporal correlations of traffic sequences. Finally, the proposed model attains an accurate traffic flow prediction through extensive experiments on two real-world traffic flow datasets, which confirm the superiority of the proposed model compared with twelve baseline models.
+                </p>
+              </section>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--keywords">Keywords</h3>
+              <ul class="pub__keywords" role="list" aria-label="IDDGCN keywords">
+                <li>Traffic flow prediction</li>
+                  <li>Interactive dynamic diffusion graph convolutional network</li>
+                <li>Dynamic graph</li>
+                <li>Diffusion graph convolution</li>
+                <li>Spatiotemporal correlations</li>
+                <li>Deep learning</li>
+              </ul>
+              </section>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--flow">Method flow</h3>
+              <ol class="pub__flow" aria-label="IDDGCN method flow">
+                <li>Traffic sensor sequences</li>
+                <li>Periodic + dynamic diffusion graph convolution</li>
+                <li>Spatiotemporal interactive graph generator</li>
+                <li>Dynamic graph representation</li>
+                <li>Traffic flow forecast</li>
+              </ol>
+              </section>
+            </details>
             <div class="pub__links">
               <a href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">DOI</a>
             </div>
@@ -151,46 +248,71 @@
         <!-- 2023 -->
         <li class="pub">
           <div class="pub__year">2023</div>
+          <div class="pub__visual pub__visual--unet" aria-hidden="true">
+            <svg viewBox="0 0 96 96">
+              <path class="pub__visual-line" d="M21 18v44c0 12 9 21 21 21h12c12 0 21-9 21-21V18"/>
+              <rect class="pub__visual-block" x="13" y="13" width="18" height="18" rx="4"/>
+              <rect class="pub__visual-block" x="65" y="13" width="18" height="18" rx="4"/>
+              <rect class="pub__visual-block" x="21" y="40" width="18" height="18" rx="4"/>
+              <rect class="pub__visual-block" x="57" y="40" width="18" height="18" rx="4"/>
+              <rect class="pub__visual-block" x="39" y="67" width="18" height="18" rx="4"/>
+              <path class="pub__visual-grid" d="M31 22h34M39 49h18"/>
+            </svg>
+          </div>
           <div class="pub__body">
             <a class="pub__title" href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">
               GSTC-Unet: A U-shaped multi-scaled spatiotemporal graph convolutional network with channel self-attention mechanism for traffic flow forecasting
             </a>
-            <p class="pub__authors"><u>Wangzhi Yu</u>, Xiaolong Huang, Yang Qiu, Shixin Zhang, Qian Chen</p>
+            <p class="pub__authors"><span class="pub-author pub-author--me">Wangzhi Yu</span>, Xiaoling Huang, Yilei Qiu, <span class="pub-author pub-author--advisor">Shuai Zhang</span>, Qinjie Chen</p>
             <p class="pub__venue"><em>Expert Systems with Applications</em>, vol. 232, 120724</p>
+            <p class="pub__advisor">Advisor: Shuai Zhang</p>
             <div class="pub__tags">
               <span class="tag tag--first">First author</span>
               <span class="tag tag--ccfc">CCF-C</span>
               <span class="tag tag--cite">20 citations</span>
             </div>
+            <details class="pub__details">
+              <summary>Abstract, keywords &amp; method flow</summary>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--abstract">Abstract</h3>
+                <p class="pub__abstract">
+                  Accurate forecasting of traffic flows remains a significant challenge owing to its complex spatiotemporal dependencies. Although existing methods capture some spatiotemporal dependencies and stack them in a channel dimension, long-range sequences, implicit patterns, hidden fine-grained features and multi-scaled spatiotemporal dependencies are often ignored, which makes it difficult to represent the spatiotemporal dependencies comprehensively. To overcome these limitations, a novel deep learning model named Graph Spatiotemporal Channel Unet (U-shaped network) is proposed to achieve accurate and reliable traffic flow forecasting. First, a new temporal encoder-decoder module with causal convolution and transposed convolution is proposed, which can efficiently alleviate the gradient explosion/vanishing in capturing long-range sequences during encoding and decoding. Secondly, a new channel self-attention mechanism is proposed, which can efficiently capture the implicit patterns and hidden fine-grained features between channels and enhance the representation ability of the spatiotemporal dependencies. Thirdly, a new U-shaped multi-scaled spatiotemporal graph convolutional network is proposed to effectively capture the multi-scaled spatiotemporal dependencies. Experiments on two real-world datasets show that the proposed model outperforms baseline models and achieves accurate traffic flow forecasting.
+                </p>
+              </section>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--keywords">Keywords</h3>
+              <ul class="pub__keywords" role="list" aria-label="GSTC-Unet keywords">
+                <li>Channel self-attention</li>
+                <li>Deep learning</li>
+                <li>Graph convolutional networks</li>
+                <li>Multi-scale U-shaped structure</li>
+                <li>Traffic flow forecasting</li>
+                <li>Transposed convolution</li>
+              </ul>
+              </section>
+              <section class="pub__detail-block">
+                <h3 class="pub__detail-title pub__detail-title--flow">Method flow</h3>
+              <ol class="pub__flow" aria-label="GSTC-Unet method flow">
+                <li>Traffic flow graph</li>
+                <li>Temporal encoder-decoder</li>
+                <li>Channel self-attention</li>
+                <li>U-shaped multi-scale ST-GCN</li>
+                <li>Forecasted traffic flow</li>
+              </ol>
+              </section>
+            </details>
             <div class="pub__links">
               <a href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">DOI</a>
             </div>
           </div>
         </li>
 
-        <!-- 2021 -->
-        <li class="pub">
-          <div class="pub__year">2021</div>
-          <div class="pub__body">
-            <a class="pub__title" href="https://doi.org/10.3233/JIFS-200741" target="_blank" rel="noopener">
-              A novel multi-stage ensemble model with fuzzy clustering and optimized classifier composition for corporate bankruptcy prediction
-            </a>
-            <p class="pub__authors">Dongqi Yang, Wenyu Zhang, Xin Wu, Jose H. Ablanedo-Rosas, Lingxiao Yang, <u>Wangzhi Yu</u></p>
-            <p class="pub__venue"><em>Journal of Intelligent &amp; Fuzzy Systems</em>, vol. 40(3), 4169–4185</p>
-            <div class="pub__tags">
-              <span class="tag tag--cite">12 citations</span>
-            </div>
-            <div class="pub__links">
-              <a href="https://doi.org/10.3233/JIFS-200741" target="_blank" rel="noopener">DOI</a>
-            </div>
-          </div>
-        </li>
       </ol>
     </section>
 
     <!-- Metrics -->
     <section class="section reveal">
-      <h2 class="section__title">At a Glance</h2>
+      <h2 class="section__title"><span class="section__icon section__icon--stats" aria-hidden="true"></span>At a Glance</h2>
       <div class="stats" role="list">
         <div class="stat" role="listitem">
           <span class="stat__num">52</span>
@@ -214,7 +336,7 @@
 
     <!-- Contact -->
     <section id="contact" class="section reveal">
-      <h2 class="section__title">Contact</h2>
+      <h2 class="section__title"><span class="section__icon section__icon--contact" aria-hidden="true"></span>Contact</h2>
       <p>
         Happy to talk about forecasting, spatio-temporal modeling, and collaborations.
       </p>
