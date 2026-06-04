@@ -17,7 +17,7 @@
     --paper: #161412;
     --ink: #e8e4dc;
     --ink-2: #b3ada3;
-    --ink-3: #837d73;
+    --ink-3: #938d82;
     --accent: #cf8b96;
     --hairline: rgba(255, 255, 255, 0.14);
     --rule: #e8e4dc;
@@ -106,6 +106,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 56px 28px 0; }
   font-family: var(--serif);
   font-size: 1rem;
   line-height: 1.75;
+  overflow-wrap: break-word;
 }
 .prose + .prose { margin-top: 10px; }
 .prose strong { font-weight: 600; }
@@ -134,6 +135,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 56px 28px 0; }
   line-height: 1.45;
   color: var(--ink);
   display: inline-block;
+  overflow-wrap: break-word;
 }
 .pub__title:hover { color: var(--accent); text-decoration: none; }
 .pub__authors { font-size: 0.85rem; color: var(--ink-2); margin-top: 5px; }
@@ -163,7 +165,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 56px 28px 0; }
   text-transform: uppercase;
 }
 .tag { border: 1px solid var(--hairline); color: var(--ink-2); padding: 1.5px 7px; }
-.tag--first { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.tag--first { border-color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
 .pub__abs { margin-top: 8px; }
 .pub__abs summary { color: var(--ink-3); cursor: pointer; font-size: 0.78rem; }
 .pub__abs summary:hover { color: var(--accent); }
