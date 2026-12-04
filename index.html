@@ -47,12 +47,12 @@
         <strong>Tongji University</strong>, advised by Prof.
         <a href="https://cs.tongji.edu.cn/info/1061/3991.htm" target="_blank" rel="noopener">Dawei Cheng</a>.
         My research focuses on <strong>time series forecasting</strong> and
-        <strong>spatio-temporal data mining</strong>, with applications to electricity load
-        forecasting and traffic flow prediction.
+        <strong>spatio-temporal data mining</strong>, with applications to financial
+        forecasting, electricity load forecasting, and traffic flow prediction.
       </p>
       <p class="prose">
-        My recent work studies peak-aware electricity load forecasting and the use of
-        large language models for time series analysis.
+        My recent work studies financial peak–valley forecasting, peak-aware electricity
+        load forecasting, and the use of large language models for time series analysis.
       </p>
     </section>
 
@@ -61,6 +61,7 @@
       <h2 class="section__title">Research Interests</h2>
       <p class="interests">
         <span>Time Series Forecasting</span><span class="sep" aria-hidden="true">·</span>
+        <span>Financial Time Series Forecasting</span><span class="sep" aria-hidden="true">·</span>
         <span>Spatio-temporal Data Mining</span><span class="sep" aria-hidden="true">·</span>
         <span>Electricity Load Forecasting</span><span class="sep" aria-hidden="true">·</span>
         <span>Graph Neural Networks</span><span class="sep" aria-hidden="true">·</span>
@@ -74,6 +75,31 @@
       <p class="section__note">Underline marks me; ★ marks advisor. Ranks follow the CCF recommendation list.</p>
 
       <ol class="pubs" role="list">
+        <!-- 2027 · FinPeak -->
+        <li class="pub">
+          <div class="pub__year">2027</div>
+          <div class="pub__body">
+            <a class="pub__title" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
+              FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak–Valley Forecasting
+            </a>
+            <p class="pub__authors"><span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Kerun Zhu, Junsong Yuan, <span class="pub-author--advisor">Dawei Cheng</span></p>
+            <p class="pub__venue">Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027 (Acceptance rate: 13.2%)</p>
+            <div class="pub__meta">
+              <span class="tag tag--first">First author</span>
+              <span class="tag">CCF-A</span>
+              <span class="tag">AAAI 2027</span>
+            </div>
+            <details class="pub__abs">
+              <summary>Abstract</summary>
+              <p>
+                Financial time series forecasting is a fundamental and challenging task, and existing methods largely fall into two categories, stock price movement or trend forecasting and stock price return forecasting. However, both categories compress the entire holding window into a single label or endpoint value, and thus ignore the two quantities that matter most, namely the intra-window peak and valley. The intra-window peak is the largest upside a position can realize; the intra-window valley is the deepest drawdown the account must survive. Jointly forecasting both quantities is therefore especially important for controlling opportunity and risk at the moment of stock selection. We propose FinPeak, a dual-head framework, to address the above peak–valley forecasting problem. (i) We propose a new task named Financial Peak–Valley Forecasting (FPVF), which jointly forecasts the intra-window peak and valley as paired targets, thus carrying both the opportunity and the risk of the holding window. (ii) We apply a Transformer encoder to a dual-head framework, generating the peak and valley scores for the largest upside and the deepest drawdown, respectively. (iii) We propose an opportunity-risk-aware protocol, including peak neutralization, a valley penalty, and a valley filter, which converts the two scores into the final TopK portfolio. On both Chinese and US stock markets, experiments show that the proposed task supports more effective stock selection than traditional stock price movement, trend, and return forecasting, and that FinPeak improves return and risk-adjusted performance over strong forecasting baselines across markets.
+              </p>
+            </details>
+            <p class="pub__links">
+              <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+        </li>
         <!-- 2026 · LLM for TSA survey -->
         <li class="pub">
           <div class="pub__year">2026</div>
