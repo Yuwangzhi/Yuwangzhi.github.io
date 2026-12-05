@@ -1,226 +1,625 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wangzhi Yu · Tongji University</title>
-  <meta name="description" content="Wangzhi Yu (余望之) — Ph.D. student at Tongji University, advised by Prof. Dawei Cheng. Research on time series forecasting and spatio-temporal data mining." />
+  <title>Wangzhi Yu (余望之) · Tongji University</title>
+  <meta name="description" content="Wangzhi Yu (余望之) — Ph.D. student at Tongji University, advised by Prof. Dawei Cheng. Research on financial time series forecasting, peak-aware load forecasting, and spatio-temporal data mining." />
   <meta name="author" content="Wangzhi Yu" />
 
-  <!-- Open Graph / social sharing -->
+  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Wangzhi Yu · Tongji University" />
-  <meta property="og:description" content="Ph.D. student at Tongji University. Time series forecasting and spatio-temporal data mining." />
+  <meta property="og:title" content="Wangzhi Yu (余望之) · Tongji University" />
+  <meta property="og:description" content="Ph.D. student at Tongji University. Research on financial time series forecasting, spatio-temporal data mining, and LLMs for time series." />
   <meta property="og:url" content="https://yuwangzhi.github.io" />
   <meta property="og:image" content="https://yuwangzhi.github.io/assets/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme and language before first paint to prevent flicker
+    (function () {
+      try {
+        var t = localStorage.getItem('wy_theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var l = (q === 'zh' || q === 'en') ? q : localStorage.getItem('wy_lang');
+        if (l === 'zh' || l === 'en') {
+          document.documentElement.setAttribute('data-lang', l);
+          document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <main>
-    <!-- Masthead -->
-    <header class="mast">
-      <div class="mast__text">
-        <h1 class="mast__name">Wangzhi Yu <span class="mast__cn">余望之</span></h1>
-        <p class="mast__role">Ph.D. Student · College of Computer Science and Technology</p>
-        <p class="mast__sub">
-          <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">Tongji University</a>, Shanghai, China ·
-          Advised by Prof. <a href="https://cs.tongji.edu.cn/info/1061/3991.htm" target="_blank" rel="noopener">Dawei Cheng</a>
-        </p>
-        <p class="mast__links">
-          <a href="mailto:wangzhiy@tongji.edu.cn">Email</a><span aria-hidden="true">·</span>
-          <a href="https://scholar.google.com/citations?user=VDft85IAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><span aria-hidden="true">·</span>
-          <a href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">GitHub</a>
-        </p>
+  <!-- Sticky Top Navigation -->
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">WY</span>
+        <span class="brand-name">
+          <span class="lang-en">Wangzhi Yu</span>
+          <span class="lang-zh">余望之</span>
+        </span>
+      </a>
+
+      <div class="topbar__links">
+        <a href="#about" data-nav="about"><span class="lang-en">About</span><span class="lang-zh">简介</span></a>
+        <a href="#news" data-nav="news"><span class="lang-en">News</span><span class="lang-zh">动态</span></a>
+        <a href="#publications" data-nav="publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="#projects" data-nav="projects"><span class="lang-en">Open Source</span><span class="lang-zh">开源</span></a>
+        <a href="#contact" data-nav="contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
       </div>
-      <!-- To replace the photo: drop a new image at assets/avatar.jpg (square works best). -->
-      <img class="mast__photo" src="assets/avatar.jpg" alt="Portrait of Wangzhi Yu" width="108" height="108" />
+
+      <div class="topbar__controls">
+        <button id="lang-toggle" class="ctrl-btn lang-btn" type="button" aria-label="Switch language (English / 中文)" title="Switch between English and 中文">
+          <span class="lang-opt" data-opt="en">EN</span>
+          <span class="lang-opt" data-opt="zh">中文</span>
+        </button>
+        <button id="theme-toggle" class="ctrl-btn icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- Hero Masthead -->
+    <header class="hero">
+      <div class="hero__text">
+        <div class="hero__eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="lang-en">Ph.D. Student · Tongji University</span>
+          <span class="lang-zh">在读博士生 · 同济大学</span>
+        </div>
+
+        <h1 class="hero__name">
+          <span class="lang-en">Wangzhi Yu <span class="hero__alt">余望之</span></span>
+          <span class="lang-zh">余望之 <span class="hero__alt">Wangzhi Yu</span></span>
+        </h1>
+
+        <p class="hero__affil">
+          <span class="lang-en">
+            <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">School of Computer Science and Technology</a>,
+            <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener" class="nowrap">Tongji University</a>, <span class="nowrap">Shanghai, China</span>
+          </span>
+          <span class="lang-zh">
+            <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">同济大学</a>
+            <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">计算机科学与技术学院</a>，<span class="nowrap">中国 · 上海</span>
+          </span>
+        </p>
+
+        <p class="hero__advisor">
+          <span class="lang-en">
+            Advised by Prof. <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">Dawei Cheng</a>
+            &nbsp;·&nbsp; Member of <a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a>
+          </span>
+          <span class="lang-zh">
+            导师：<a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">程大伟 教授</a>
+            &nbsp;·&nbsp; 课题组：<a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a>
+          </span>
+        </p>
+
+        <div class="hero__actions">
+          <a class="pill-btn pill-btn--primary" href="mailto:wangzhiy@tongji.edu.cn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="lang-en">Email</span>
+            <span class="lang-zh">邮箱</span>
+          </a>
+          <a class="pill-btn" href="https://scholar.google.com/citations?user=VDft85IAAAAJ&hl=en" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span class="lang-en">Google Scholar</span>
+            <span class="lang-zh">谷歌学术</span>
+          </a>
+          <a class="pill-btn" href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="pill-btn" href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>TongjiFinLab</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__photo-wrap">
+        <img class="hero__photo" src="assets/avatar.jpg" alt="Avatar of Wangzhi Yu" width="138" height="138" />
+      </div>
     </header>
 
-    <!-- About -->
+    <!-- About & Research Interests -->
     <section id="about" class="section">
-      <h2 class="section__title">About</h2>
-      <p class="prose">
-        I am a Ph.D. student in the College of Computer Science and Technology at
-        <strong>Tongji University</strong>, advised by Prof.
-        <a href="https://cs.tongji.edu.cn/info/1061/3991.htm" target="_blank" rel="noopener">Dawei Cheng</a>.
-        My research focuses on <strong>time series forecasting</strong> and
-        <strong>spatio-temporal data mining</strong>, with applications to financial
-        forecasting, electricity load forecasting, and traffic flow prediction.
-      </p>
-      <p class="prose">
-        My recent work studies financial peak–valley forecasting, peak-aware electricity
-        load forecasting, and the use of large language models for time series analysis.
-      </p>
+      <div class="section__head">
+        <h2 class="section__title">
+          <span class="lang-en">About</span>
+          <span class="lang-zh">个人简介</span>
+        </h2>
+      </div>
+
+      <div class="prose lang-en">
+        <p>
+          I am a Ph.D. student in the <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">School of Computer Science and Technology</a> at
+          <strong>Tongji University</strong>, advised by Prof.
+          <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">Dawei Cheng</a>.
+          My research focuses on <strong>time series forecasting</strong> and
+          <strong>spatio-temporal data mining</strong>, with applications to financial markets,
+          electricity load scheduling, and urban traffic flow prediction.
+        </p>
+        <p>
+          My recent work explores <strong>financial peak–valley forecasting</strong> (bridging the target–decision gap in cross-sectional stock selection),
+          <strong>peak-aware electricity load forecasting</strong>, and <strong>large language models for time series analysis</strong>.
+        </p>
+      </div>
+
+      <div class="prose lang-zh">
+        <p>
+          我是<a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">同济大学</a><a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">计算机科学与技术学院</a>的在读博士生，师从
+          <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">程大伟教授</a>。我的研究方向聚焦于<strong>时间序列预测</strong>与<strong>时空数据挖掘</strong>，应用场景涵盖金融市场量化建模、电力负荷调度以及城市交通流预测。
+        </p>
+        <p>
+          近期研究主要围绕<strong>金融峰谷预测</strong>（弥合横截面选股中的目标—决策差距）、<strong>峰值感知电力负荷预测</strong>，以及<strong>大语言模型在时间序列分析中的应用</strong>展开。
+        </p>
+      </div>
+
+      <div class="interests" aria-label="Research interests">
+        <span class="chip"><span class="lang-en">Time Series Forecasting</span><span class="lang-zh">时间序列预测</span></span>
+        <span class="chip chip--accent"><span class="lang-en">Financial Time Series</span><span class="lang-zh">金融时间序列</span></span>
+        <span class="chip"><span class="lang-en">Spatio-temporal Data Mining</span><span class="lang-zh">时空数据挖掘</span></span>
+        <span class="chip"><span class="lang-en">Electricity Load Forecasting</span><span class="lang-zh">电力负荷预测</span></span>
+        <span class="chip"><span class="lang-en">Graph Neural Networks</span><span class="lang-zh">图神经网络</span></span>
+        <span class="chip"><span class="lang-en">LLMs for Time Series</span><span class="lang-zh">大语言模型 × 时序</span></span>
+      </div>
     </section>
 
-    <!-- Research interests -->
-    <section id="research" class="section">
-      <h2 class="section__title">Research Interests</h2>
-      <p class="interests">
-        <span>Time Series Forecasting</span><span class="sep" aria-hidden="true">·</span>
-        <span>Financial Time Series Forecasting</span><span class="sep" aria-hidden="true">·</span>
-        <span>Spatio-temporal Data Mining</span><span class="sep" aria-hidden="true">·</span>
-        <span>Electricity Load Forecasting</span><span class="sep" aria-hidden="true">·</span>
-        <span>Graph Neural Networks</span><span class="sep" aria-hidden="true">·</span>
-        <span>LLMs for Time Series</span>
-      </p>
+    <!-- News -->
+    <section id="news" class="section">
+      <div class="section__head">
+        <h2 class="section__title">
+          <span class="lang-en">News</span>
+          <span class="lang-zh">最新动态</span>
+        </h2>
+      </div>
+
+      <ul class="news-list" role="list">
+        <li class="news-item">
+          <time class="news-date">2026.12</time>
+          <div class="news-body">
+            <span class="lang-en">
+              One first-author paper <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener"><strong>FinPeak</strong></a> has been accepted to <strong>AAAI 2027</strong> (Main Technical Track, CCF-A, <strong>13.2%</strong> acceptance rate)!
+            </span>
+            <span class="lang-zh">
+              第一作者论文 <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener"><strong>FinPeak</strong></a> 被 <strong>AAAI 2027</strong> 主会录用（CCF-A 类顶级会议，录用率 <strong>13.2%</strong>）！
+            </span>
+          </div>
+        </li>
+        <li class="news-item">
+          <time class="news-date">2026.05</time>
+          <div class="news-body">
+            <span class="lang-en">
+              Released <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener"><strong>PeakFocus</strong></a> on arXiv — a unified multi-scale framework bridging peak localization and intensity regression for electricity load forecasting.
+            </span>
+            <span class="lang-zh">
+              在 arXiv 发布论文 <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener"><strong>PeakFocus</strong></a>，提出面向电力负荷预测的统一多尺度峰值定位与强度回归框架。
+            </span>
+          </div>
+        </li>
+        <li class="news-item">
+          <time class="news-date">2026.01</time>
+          <div class="news-body">
+            <span class="lang-en">
+              Published v2 of our survey <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener"><strong>LLMs for Time Series Analysis</strong></a> on TechRxiv alongside the <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">Awesome Time Series Forecasting</a> paper list.
+            </span>
+            <span class="lang-zh">
+              在 TechRxiv 发布综述论文 <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener"><strong>LLMs for Time Series Analysis (v2)</strong></a>，并同步维护 <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">Awesome Time Series Forecasting</a> 开源文献库。
+            </span>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- Publications -->
     <section id="publications" class="section">
-      <h2 class="section__title">Publications</h2>
-      <p class="section__note">Underline marks me; ★ marks advisor. Ranks follow the CCF recommendation list.</p>
+      <div class="section__head section__head--row">
+        <div>
+          <h2 class="section__title">
+            <span class="lang-en">Publications</span>
+            <span class="lang-zh">学术论文</span>
+          </h2>
+          <p class="section__note">
+            <span class="lang-en">Underline marks me; ★ marks advisor. Ranks follow the CCF recommendation list.</span>
+            <span class="lang-zh">下划线标示本人，★ 标示指导教师；会议/期刊分级参照中国计算机学会（CCF）推荐目录。</span>
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter publications">
+          <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+            <span class="lang-en">All (5)</span><span class="lang-zh">全部 (5)</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="published" role="tab" aria-selected="false">
+            <span class="lang-en">Peer-Reviewed (3)</span><span class="lang-zh">正式录用/发表 (3)</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="preprint" role="tab" aria-selected="false">
+            <span class="lang-en">Preprints (2)</span><span class="lang-zh">预印本 (2)</span>
+          </button>
+        </div>
+      </div>
 
       <ol class="pubs" role="list">
         <!-- 2027 · FinPeak -->
-        <li class="pub">
+        <li class="pub pub--featured" data-cat="published first">
           <div class="pub__year">2027</div>
           <div class="pub__body">
             <a class="pub__title" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
               FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak–Valley Forecasting
             </a>
-            <p class="pub__authors"><span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Kerun Zhu, Junsong Yuan, <span class="pub-author--advisor">Dawei Cheng</span></p>
-            <p class="pub__venue">Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027 (Acceptance rate: 13.2%)</p>
+            <p class="pub__authors">
+              <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Kerun Zhu, Junsong Yuan, <span class="pub-author--advisor">Dawei Cheng</span>
+            </p>
+            <p class="pub__venue">
+              <span class="lang-en">Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027 · Acceptance rate: 13.2%</span>
+              <span class="lang-zh">AAAI 人工智能顶级国际会议（AAAI 2027）主会 · 录用率 13.2%</span>
+            </p>
             <div class="pub__meta">
-              <span class="tag tag--first">First author</span>
-              <span class="tag">CCF-A</span>
+              <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
+              <span class="tag tag--ccf-a">CCF-A</span>
               <span class="tag">AAAI 2027</span>
             </div>
-            <details class="pub__abs">
-              <summary>Abstract</summary>
-              <p>
-                Financial time series forecasting is a fundamental and challenging task, and existing methods largely fall into two categories, stock price movement or trend forecasting and stock price return forecasting. However, both categories compress the entire holding window into a single label or endpoint value, and thus ignore the two quantities that matter most, namely the intra-window peak and valley. The intra-window peak is the largest upside a position can realize; the intra-window valley is the deepest drawdown the account must survive. Jointly forecasting both quantities is therefore especially important for controlling opportunity and risk at the moment of stock selection. We propose FinPeak, a dual-head framework, to address the above peak–valley forecasting problem. (i) We propose a new task named Financial Peak–Valley Forecasting (FPVF), which jointly forecasts the intra-window peak and valley as paired targets, thus carrying both the opportunity and the risk of the holding window. (ii) We apply a Transformer encoder to a dual-head framework, generating the peak and valley scores for the largest upside and the deepest drawdown, respectively. (iii) We propose an opportunity-risk-aware protocol, including peak neutralization, a valley penalty, and a valley filter, which converts the two scores into the final TopK portfolio. On both Chinese and US stock markets, experiments show that the proposed task supports more effective stock selection than traditional stock price movement, trend, and return forecasting, and that FinPeak improves return and risk-adjusted performance over strong forecasting baselines across markets.
-              </p>
-            </details>
-            <p class="pub__links">
-              <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">GitHub</a>
-            </p>
-          </div>
-        </li>
-        <!-- 2026 · LLM for TSA survey -->
-        <li class="pub">
-          <div class="pub__year">2026</div>
-          <div class="pub__body">
-            <a class="pub__title" href="https://www.techrxiv.org/doi/full/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">
-              Large Language Models for Time Series Analysis: Methodologies, Applications, and Emerging Challenges
-            </a>
-            <p class="pub__authors"><span class="pub-author--me">Wangzhi Yu</span>, <span class="pub-author--advisor">Dawei Cheng</span>, Lizhao Zhu, Changjun Jiang</p>
-            <p class="pub__venue">TechRxiv preprint</p>
-            <div class="pub__meta">
-              <span class="tag tag--first">First author</span>
-              <span class="tag">Preprint</span>
-              <span class="tag">Survey</span>
+            <div class="pub__actions">
+              <a class="act-link" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">GitHub</a>
+              <button class="act-btn" type="button" data-toggle="abs-finpeak">
+                <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
+              </button>
+              <button class="act-btn" type="button" data-toggle="bib-finpeak">BibTeX</button>
             </div>
-            <details class="pub__abs">
-              <summary>Abstract</summary>
-              <p>
-                Large language models (LLMs), pre-trained on massive corpora, have driven remarkable breakthroughs in natural language processing and computer vision. Building upon these successes, recent studies have examined the potential of pre-trained LLMs for time series analysis (TSA), focusing on downstream tasks such as time series forecasting, classification, anomaly detection and imputation across domains including finance, traffic and energy. In this survey, we systematically categorize the roles of LLMs for TSA into three principal types and further abstract their unified workflows: (1) fine-tune-based inference engines, where LLMs serve as core models for TSA tasks, with workflows involving tokenization, prompt engineering, semantic alignment, and fine-tuning; (2) TSA-methods-based enhancers, where LLMs serve as auxiliary modules within TSA methods; (3) hybrid collaborators, representing emerging approaches that integrate LLMs with lightweight models and multi-agent systems to enable advanced collaborative solutions. Then, we systematically review how LLMs empower downstream tasks across diverse domains. Specifically, we organize these applications according to the underlying mechanisms through which LLMs augment domain-specific tasks. This approach provides clear insights into the multifaceted roles of LLMs in advancing TSA across industries. Finally, we analyze the principal challenges faced by LLMs for TSA, including limitations such as cross-domain generalization, privacy preservation, and multi-modal data alignment. By establishing a rigorous foundation, we aim to guide future research efforts and foster methodological innovation within the field.
+            <div id="abs-finpeak" class="pub__drawer" hidden>
+              <p class="lang-en">
+                Financial time series forecasting is a fundamental and challenging task, and existing methods largely fall into two categories: stock price movement or trend forecasting and stock price return forecasting. However, both categories compress the entire holding window into a single label or endpoint value, ignoring the two quantities that matter most, namely the intra-window peak and valley. We propose FinPeak, a dual-head framework, to address this problem: (i) we formulate Financial Peak–Valley Forecasting (FPVF) to jointly predict intra-window peak and valley as paired targets; (ii) we apply a shared Transformer encoder with a dual-head MLP decoder to output upside and downside ranking scores; and (iii) we introduce an opportunity-risk-aware protocol (peak neutralization, valley penalty, and valley filter) to form the final TopK portfolio. Experiments on CSI300, NASDAQ100, and CSI500 demonstrate consistent gains in return and risk-adjusted performance.
               </p>
-            </details>
-            <p class="pub__links">
-              <a href="https://www.techrxiv.org/doi/full/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">TechRxiv</a>
-              <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">GitHub</a>
-            </p>
+              <p class="lang-zh">
+                现有金融时间序列预测主要分为价格涨跌/趋势分类与终点收益回归两类，均将整个持有窗口压缩为单一标签或终点值，忽略了选股时最关键的两个量——窗口内峰值（可达最大上行）与窗口内谷值（必须承受的最深回撤）。本文提出双头框架 FinPeak：(i) 提出金融峰谷预测（FPVF）任务，将窗口内峰值与谷值作为成对目标联合监督；(ii) 采用共享 Transformer 编码器与双头 MLP 解码器，分别生成刻画机会的峰值分数与刻画风险的谷值分数；(iii) 提出包含峰值中性化、谷值惩罚与谷值过滤的机会—风险感知协议构建 TopK 组合。在 CSI300、NASDAQ100 与 CSI500 上的实验表明，FinPeak 显著提升了收益与风险调整表现。
+              </p>
+            </div>
+            <div id="bib-finpeak" class="pub__drawer pub__drawer--code" hidden>
+              <div class="code-head">
+                <span>BibTeX</span>
+                <button class="copy-btn" type="button" data-copy-target="bib-finpeak-code">
+                  <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+                </button>
+              </div>
+              <pre id="bib-finpeak-code">@inproceedings{yu2027finpeak,
+  title     = {FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak--Valley Forecasting},
+  author    = {Yu, Wangzhi and Zhu, Peng and Zhu, Kerun and Yuan, Junsong and Cheng, Dawei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</pre>
+            </div>
           </div>
         </li>
 
         <!-- 2026 · PeakFocus -->
-        <li class="pub">
+        <li class="pub" data-cat="preprint first">
           <div class="pub__year">2026</div>
           <div class="pub__body">
             <a class="pub__title" href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">
               PeakFocus: Bridging Peak Localization and Intensity Regression via a Unified Multi-Scale Framework for Electricity Load Forecasting
             </a>
-            <p class="pub__authors"><span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Qing Zhao, Yiwen Jiang, <span class="pub-author--advisor">Dawei Cheng</span></p>
-            <p class="pub__venue">arXiv preprint arXiv:2605.21550</p>
-            <div class="pub__meta">
-              <span class="tag tag--first">First author</span>
-              <span class="tag">Preprint</span>
-            </div>
-            <details class="pub__abs">
-              <summary>Abstract</summary>
-              <p>
-                Electricity load peak forecasting (ELPF), simultaneously predicting peak timing and intensity, is a prerequisite for effective grid scheduling and risk management. However, existing methods face three limitations. First, they adopt a two-stage predict-then-locate paradigm, which severs the link between temporal localization and intensity regression. Second, they still struggle with the multi-scale representation conflict, leading to peak misjudgment and timing misalignment. Third, the lack of explicit peak timing context during intensity regression causes intensity smoothing because predictions are dominated by global smoothing trends. To address these limitations, we propose PeakFocus, a unified framework for ELPF. (i) A Unified Peak-Aware Pipeline (UPAP) utilizes a triple hybrid loss to jointly supervise temporal localization and intensity regression, alongside a tolerance-based evaluation protocol. (ii) A Multi-Scale Mixing Peak Locator (MSM-PL) exploits coarse-grained features to mitigate peak misjudgment caused by local fluctuations, and injects them into fine-grained features via a cascade mechanism to resolve timing misalignment. (iii) A Location-Aware Decoder (LAD) injects peak timing context into the intensity regression process, providing explicit guidance to counteract intensity smoothing and improve peak intensity estimation. Extensive experiments on the public Electricity (ELC) dataset and our industrial-scale World Large-scale Electricity Load (WLEL) dataset show that PeakFocus outperforms baselines in both timing precision and intensity estimation.
-              </p>
-            </details>
-            <p class="pub__links">
-              <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">arXiv</a>
-              <a href="https://arxiv.org/pdf/2605.21550" target="_blank" rel="noopener">PDF</a>
-              <a href="https://github.com/TongjiFinLab/PeakFocus" target="_blank" rel="noopener">GitHub</a>
+            <p class="pub__authors">
+              <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Qing Zhao, Yiwen Jiang, <span class="pub-author--advisor">Dawei Cheng</span>
             </p>
+            <p class="pub__venue">
+              <span class="lang-en">arXiv preprint arXiv:2605.21550</span>
+              <span class="lang-zh">arXiv 预印本 arXiv:2605.21550</span>
+            </p>
+            <div class="pub__meta">
+              <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
+              <span class="tag"><span class="lang-en">Preprint</span><span class="lang-zh">预印本</span></span>
+            </div>
+            <div class="pub__actions">
+              <a class="act-link" href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">arXiv</a>
+              <a class="act-link" href="https://arxiv.org/pdf/2605.21550" target="_blank" rel="noopener">PDF</a>
+              <button class="act-btn" type="button" data-toggle="abs-peakfocus">
+                <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
+              </button>
+              <button class="act-btn" type="button" data-toggle="bib-peakfocus">BibTeX</button>
+            </div>
+            <div id="abs-peakfocus" class="pub__drawer" hidden>
+              <p class="lang-en">
+                Electricity load peak forecasting (ELPF), simultaneously predicting peak timing and intensity, is a prerequisite for effective grid scheduling and risk management. We propose PeakFocus, a unified framework comprising: (i) a Unified Peak-Aware Pipeline (UPAP) with a triple hybrid loss and tolerance-based evaluation protocol; (ii) a Multi-Scale Mixing Peak Locator (MSM-PL) that cascades coarse-grained features into fine-grained representations to resolve peak misjudgment and timing misalignment; and (iii) a Location-Aware Decoder (LAD) injecting peak timing context into intensity regression to counter smoothing. Experiments on ELC and our industrial-scale WLEL dataset confirm consistent gains in both timing precision and peak intensity estimation.
+              </p>
+              <p class="lang-zh">
+                电力负荷峰值预测（ELPF）需要同时预测峰值出现时刻与峰值强度，是电网调度与风险管理的重要前提。本文提出统一多尺度框架 PeakFocus：(i) 统一峰值感知管线（UPAP），通过三重混合损失联合监督时序定位与强度回归，并建立容差评估协议；(ii) 多尺度混合峰值定位器（MSM-PL），通过粗细粒度级联缓解局部波动误判与时序偏移；(iii) 位置感知解码器（LAD），将峰值时刻上下文注入强度回归以抑制平滑效应。在公开 ELC 与工业级 WLEL 数据集上均显著优于现有基线。
+              </p>
+            </div>
+            <div id="bib-peakfocus" class="pub__drawer pub__drawer--code" hidden>
+              <div class="code-head">
+                <span>BibTeX</span>
+                <button class="copy-btn" type="button" data-copy-target="bib-peakfocus-code">
+                  <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+                </button>
+              </div>
+              <pre id="bib-peakfocus-code">@article{yu2026peakfocus,
+  title   = {PeakFocus: Bridging Peak Localization and Intensity Regression via a Unified Multi-Scale Framework for Electricity Load Forecasting},
+  author  = {Yu, Wangzhi and Zhu, Peng and Zhao, Qing and Jiang, Yiwen and Cheng, Dawei},
+  journal = {arXiv preprint arXiv:2605.21550},
+  year    = {2026}
+}</pre>
+            </div>
+          </div>
+        </li>
+
+        <!-- 2026 · LLM for TSA survey -->
+        <li class="pub" data-cat="preprint first">
+          <div class="pub__year">2026</div>
+          <div class="pub__body">
+            <a class="pub__title" href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">
+              Large Language Models for Time Series Analysis: Methodologies, Applications, and Emerging Challenges
+            </a>
+            <p class="pub__authors">
+              <span class="pub-author--me">Wangzhi Yu</span>, <span class="pub-author--advisor">Dawei Cheng</span>, Lizhao Zhu, Changjun Jiang
+            </p>
+            <p class="pub__venue">
+              <span class="lang-en">TechRxiv preprint (v2)</span>
+              <span class="lang-zh">TechRxiv 预印本（v2 综述）</span>
+            </p>
+            <div class="pub__meta">
+              <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
+              <span class="tag"><span class="lang-en">Survey</span><span class="lang-zh">综述</span></span>
+              <span class="tag"><span class="lang-en">Preprint</span><span class="lang-zh">预印本</span></span>
+            </div>
+            <div class="pub__actions">
+              <a class="act-link" href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">TechRxiv</a>
+              <a class="act-link" href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">GitHub</a>
+              <button class="act-btn" type="button" data-toggle="abs-survey">
+                <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
+              </button>
+              <button class="act-btn" type="button" data-toggle="bib-survey">BibTeX</button>
+            </div>
+            <div id="abs-survey" class="pub__drawer" hidden>
+              <p class="lang-en">
+                In this survey, we systematically categorize the roles of large language models (LLMs) for time series analysis (TSA) into three principal paradigms with unified workflows: (1) fine-tune-based inference engines serving as core TSA models; (2) TSA-method-based enhancers acting as auxiliary semantic modules; and (3) hybrid collaborators integrating LLMs with lightweight models and multi-agent systems. We further organize downstream applications across finance, traffic, and energy by underlying augmentation mechanisms and analyze key challenges including cross-domain generalization, privacy preservation, and multimodal alignment.
+              </p>
+              <p class="lang-zh">
+                本综述将大语言模型在时间序列分析（TSA）中的角色系统划分为三大范式并抽象其统一工作流：（1）基于微调的推理引擎，作为核心时序模型；（2）基于传统时序方法的增强器，作为辅助语义模块；（3）混合协作者，将大模型与轻量级模型及多智能体系统融合。进一步按底层增强机制梳理金融、交通与能源等下游应用，并深入剖析跨域泛化、隐私保护与多模态对齐等关键挑战。
+              </p>
+            </div>
+            <div id="bib-survey" class="pub__drawer pub__drawer--code" hidden>
+              <div class="code-head">
+                <span>BibTeX</span>
+                <button class="copy-btn" type="button" data-copy-target="bib-survey-code">
+                  <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+                </button>
+              </div>
+              <pre id="bib-survey-code">@article{yu2026llmtsa,
+  title   = {Large Language Models for Time Series Analysis: Methodologies, Applications, and Emerging Challenges},
+  author  = {Yu, Wangzhi and Cheng, Dawei and Zhu, Lizhao and Jiang, Changjun},
+  journal = {TechRxiv preprint},
+  doi     = {10.36227/techrxiv.176703979.99494698/v2},
+  year    = {2026}
+}</pre>
+            </div>
           </div>
         </li>
 
         <!-- 2024 · IDDGCN -->
-        <li class="pub">
+        <li class="pub" data-cat="published">
           <div class="pub__year">2024</div>
           <div class="pub__body">
             <a class="pub__title" href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">
               Interactive dynamic diffusion graph convolutional network for traffic flow prediction
             </a>
-            <p class="pub__authors"><span class="pub-author--advisor">Shuai Zhang</span>, <span class="pub-author--me">Wangzhi Yu</span>, Wenyu Zhang</p>
-            <p class="pub__venue">Information Sciences, vol. 677, 120938</p>
+            <p class="pub__authors">
+              <span class="pub-author--advisor">Shuai Zhang</span>, <span class="pub-author--me">Wangzhi Yu</span>, Wenyu Zhang
+            </p>
+            <p class="pub__venue">
+              <span class="lang-en">Information Sciences, vol. 677, 120938</span>
+              <span class="lang-zh">Information Sciences，第 677 卷，120938</span>
+            </p>
             <div class="pub__meta">
               <span class="tag">CCF-B</span>
-              <span class="tag">20 citations</span>
+              <span class="tag"><span class="lang-en">22 Citations</span><span class="lang-zh">22 次引用</span></span>
             </div>
-            <details class="pub__abs">
-              <summary>Abstract</summary>
-              <p>
-                Capturing the temporal and spatial features, and the spatiotemporal correlations in traffic networks is the essential task for accurate traffic flow prediction. Although most existing models have explored the temporal features deeply, the periodicity and dynamics of diffusion signals in spatial features are neglected. Besides, most previous methods cannot capture the heterogeneous spatiotemporal correlations of traffic sequences. In order to tackle the above two issues, a novel deep learning-based model called interactive dynamic diffusion graph convolutional network is proposed to realize accurate traffic flow prediction. Firstly, a new periodic and dynamic diffusion graph convolutional network is proposed to extract the periodicity and dynamics of diffusion signals in spatial features. Secondly, a new spatiotemporal interactive dynamic graph generator is proposed to generate a spatiotemporal dynamic graph through a spatiotemporal interactive operation, and it can comprehensively capture the heterogeneous spatiotemporal correlations of traffic sequences. Finally, the proposed model attains an accurate traffic flow prediction through extensive experiments on two real-world traffic flow datasets, which confirm the superiority of the proposed model compared with twelve baseline models.
+            <div class="pub__actions">
+              <a class="act-link" href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">DOI</a>
+              <button class="act-btn" type="button" data-toggle="abs-iddgcn">
+                <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
+              </button>
+              <button class="act-btn" type="button" data-toggle="bib-iddgcn">BibTeX</button>
+            </div>
+            <div id="abs-iddgcn" class="pub__drawer" hidden>
+              <p class="lang-en">
+                Capturing periodicity, diffusion dynamics, and heterogeneous spatiotemporal correlations in traffic networks is essential for accurate traffic flow prediction. We propose the Interactive Dynamic Diffusion Graph Convolutional Network (IDDGCN), combining a periodic and dynamic diffusion GCN to extract spatial diffusion dynamics with a spatiotemporal interactive dynamic graph generator to model heterogeneous correlations. Extensive experiments on two real-world traffic datasets confirm superior accuracy over twelve baseline models.
               </p>
-            </details>
-            <p class="pub__links">
-              <a href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">DOI</a>
-            </p>
+              <p class="lang-zh">
+                为捕获交通网络中空间扩散信号的周期性、动态性以及异质时空相关性，本文提出交互式动态扩散图卷积网络（IDDGCN）：设计周期与动态扩散图卷积提取空间扩散演化特征，并引入时空交互动态图生成器全面刻画异质时空依赖。在两个真实交通流数据集上显著优于十二个基线模型。
+              </p>
+            </div>
+            <div id="bib-iddgcn" class="pub__drawer pub__drawer--code" hidden>
+              <div class="code-head">
+                <span>BibTeX</span>
+                <button class="copy-btn" type="button" data-copy-target="bib-iddgcn-code">
+                  <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+                </button>
+              </div>
+              <pre id="bib-iddgcn-code">@article{zhang2024iddgcn,
+  title   = {Interactive dynamic diffusion graph convolutional network for traffic flow prediction},
+  author  = {Zhang, Shuai and Yu, Wangzhi and Zhang, Wenyu},
+  journal = {Information Sciences},
+  volume  = {677},
+  pages   = {120938},
+  year    = {2024},
+  doi     = {10.1016/j.ins.2024.120938}
+}</pre>
+            </div>
           </div>
         </li>
 
         <!-- 2023 · GSTC-Unet -->
-        <li class="pub">
+        <li class="pub" data-cat="published first">
           <div class="pub__year">2023</div>
           <div class="pub__body">
             <a class="pub__title" href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">
               GSTC-Unet: A U-shaped multi-scaled spatiotemporal graph convolutional network with channel self-attention mechanism for traffic flow forecasting
             </a>
-            <p class="pub__authors"><span class="pub-author--me">Wangzhi Yu</span>, Xiaoling Huang, Yilei Qiu, <span class="pub-author--advisor">Shuai Zhang</span>, Qinjie Chen</p>
-            <p class="pub__venue">Expert Systems with Applications, vol. 232, 120724</p>
-            <div class="pub__meta">
-              <span class="tag tag--first">First author</span>
-              <span class="tag">CCF-C</span>
-              <span class="tag">20 citations</span>
-            </div>
-            <details class="pub__abs">
-              <summary>Abstract</summary>
-              <p>
-                Accurate forecasting of traffic flows remains a significant challenge owing to its complex spatiotemporal dependencies. Although existing methods capture some spatiotemporal dependencies and stack them in a channel dimension, long-range sequences, implicit patterns, hidden fine-grained features and multi-scaled spatiotemporal dependencies are often ignored, which makes it difficult to represent the spatiotemporal dependencies comprehensively. To overcome these limitations, a novel deep learning model named Graph Spatiotemporal Channel Unet (U-shaped network) is proposed to achieve accurate and reliable traffic flow forecasting. First, a new temporal encoder-decoder module with causal convolution and transposed convolution is proposed, which can efficiently alleviate the gradient explosion/vanishing in capturing long-range sequences during encoding and decoding. Secondly, a new channel self-attention mechanism is proposed, which can efficiently capture the implicit patterns and hidden fine-grained features between channels and enhance the representation ability of the spatiotemporal dependencies. Thirdly, a new U-shaped multi-scaled spatiotemporal graph convolutional network is proposed to effectively capture the multi-scaled spatiotemporal dependencies. Experiments on two real-world datasets show that the proposed model outperforms baseline models and achieves accurate traffic flow forecasting.
-              </p>
-            </details>
-            <p class="pub__links">
-              <a href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">DOI</a>
+            <p class="pub__authors">
+              <span class="pub-author--me">Wangzhi Yu</span>, Xiaoling Huang, Yilei Qiu, <span class="pub-author--advisor">Shuai Zhang</span>, Qinjie Chen
             </p>
+            <p class="pub__venue">
+              <span class="lang-en">Expert Systems with Applications, vol. 232, 120724</span>
+              <span class="lang-zh">Expert Systems with Applications，第 232 卷，120724</span>
+            </p>
+            <div class="pub__meta">
+              <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
+              <span class="tag">CCF-C</span>
+              <span class="tag"><span class="lang-en">23 Citations</span><span class="lang-zh">23 次引用</span></span>
+            </div>
+            <div class="pub__actions">
+              <a class="act-link" href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">DOI</a>
+              <button class="act-btn" type="button" data-toggle="abs-gstc">
+                <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
+              </button>
+              <button class="act-btn" type="button" data-toggle="bib-gstc">BibTeX</button>
+            </div>
+            <div id="abs-gstc" class="pub__drawer" hidden>
+              <p class="lang-en">
+                We propose GSTC-Unet, a U-shaped multi-scaled spatiotemporal graph convolutional network for traffic flow forecasting. It integrates a causal and transposed convolutional temporal encoder–decoder to mitigate vanishing/exploding gradients on long-range sequences, a channel self-attention module to capture implicit cross-channel dependencies, and a U-shaped multi-scale spatiotemporal GCN architecture. Experiments on two real-world traffic datasets validate consistent forecasting improvements over baselines.
+              </p>
+              <p class="lang-zh">
+                本文提出面向交通流预测的 U 型多尺度时空图卷积网络 GSTC-Unet：结合因果卷积与转置卷积构建时序编解码器以缓解长程序列梯度问题，引入通道自注意力机制挖掘通道间隐式细粒度依赖，并通过 U 型多尺度时空图卷积充分捕捉多尺度时空关联。在两个真实数据集上的实验验证了显著的预测优势。
+              </p>
+            </div>
+            <div id="bib-gstc" class="pub__drawer pub__drawer--code" hidden>
+              <div class="code-head">
+                <span>BibTeX</span>
+                <button class="copy-btn" type="button" data-copy-target="bib-gstc-code">
+                  <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+                </button>
+              </div>
+              <pre id="bib-gstc-code">@article{yu2023gstcunet,
+  title   = {GSTC-Unet: A U-shaped multi-scaled spatiotemporal graph convolutional network with channel self-attention mechanism for traffic flow forecasting},
+  author  = {Yu, Wangzhi and Huang, Xiaoling and Qiu, Yilei and Zhang, Shuai and Chen, Qinjie},
+  journal = {Expert Systems with Applications},
+  volume  = {232},
+  pages   = {120724},
+  year    = {2023},
+  doi     = {10.1016/j.eswa.2023.120724}
+}</pre>
+            </div>
           </div>
         </li>
       </ol>
     </section>
 
+    <!-- Selected Open-Source Projects -->
+    <section id="projects" class="section">
+      <div class="section__head">
+        <h2 class="section__title">
+          <span class="lang-en">Selected Open-Source Projects</span>
+          <span class="lang-zh">代表性开源项目</span>
+        </h2>
+      </div>
+
+      <div class="project-grid">
+        <a class="proj-card" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
+          <div class="proj-card__top">
+            <span class="proj-card__name">FinPeak</span>
+            <span class="proj-card__badge">AAAI 2027</span>
+          </div>
+          <p class="proj-card__desc">
+            <span class="lang-en">Official project repository for Financial Peak–Valley Forecasting with an opportunity-risk-aware selection protocol.</span>
+            <span class="lang-zh">AAAI 2027 论文 FinPeak 官方主页仓库：金融峰谷双头预测框架与机会—风险感知选股协议。</span>
+          </p>
+        </a>
+
+        <a class="proj-card" href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">
+          <div class="proj-card__top">
+            <span class="proj-card__name">awesome-time-series-forecasting</span>
+            <span class="proj-card__badge">Survey</span>
+          </div>
+          <p class="proj-card__desc">
+            <span class="lang-en">Curated collection of time series forecasting and LLM-for-TSA papers, benchmarks, and open-source implementations.</span>
+            <span class="lang-zh">持续维护的时间序列预测与大语言模型时序分析精选论文、基准与代码合集。</span>
+          </p>
+        </a>
+
+        <a class="proj-card" href="https://github.com/Yuwangzhi/codex-pulse" target="_blank" rel="noopener">
+          <div class="proj-card__top">
+            <span class="proj-card__name">codex-pulse</span>
+            <span class="proj-card__badge">macOS</span>
+          </div>
+          <p class="proj-card__desc">
+            <span class="lang-en">Native macOS menu bar monitor tracking quotas, tokens, and tasks across Codex/GPT, Claude, Grok, and DeepSeek.</span>
+            <span class="lang-zh">原生 macOS 菜单栏工具，实时监控 Codex/GPT、Claude、Grok 与 DeepSeek 额度、Token 与任务状态。</span>
+          </p>
+        </a>
+
+        <a class="proj-card" href="https://github.com/Yuwangzhi/paper-reading-skills" target="_blank" rel="noopener">
+          <div class="proj-card__top">
+            <span class="proj-card__name">paper-reading-skills</span>
+            <span class="proj-card__badge">AI Skills</span>
+          </div>
+          <p class="proj-card__desc">
+            <span class="lang-en">Agent skills for deep academic paper reading: bilingual annotated HTML reader and interactive Socratic tutor.</span>
+            <span class="lang-zh">面向深度学术精读的 AI Agent 技能集：英中双栏批注 HTML 精读页生成与交互式论文带读。</span>
+          </p>
+        </a>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contact" class="section">
-      <h2 class="section__title">Contact</h2>
-      <ul class="contact" role="list">
-        <li><span class="contact__k">Email</span> <a href="mailto:wangzhiy@tongji.edu.cn">wangzhiy@tongji.edu.cn</a></li>
-        <li><span class="contact__k">GitHub</span> <a href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">@Yuwangzhi</a></li>
-        <li><span class="contact__k">Scholar</span> <a href="https://scholar.google.com/citations?user=VDft85IAAAAJ&hl=en" target="_blank" rel="noopener">Wangzhi Yu</a></li>
-      </ul>
+      <div class="section__head">
+        <h2 class="section__title">
+          <span class="lang-en">Contact</span>
+          <span class="lang-zh">联系方式</span>
+        </h2>
+      </div>
+
+      <div class="contact-card">
+        <ul class="contact-list" role="list">
+          <li>
+            <span class="contact__k"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></span>
+            <span class="contact__v">
+              <a href="mailto:wangzhiy@tongji.edu.cn">wangzhiy@tongji.edu.cn</a>
+              <button class="inline-copy" type="button" data-copy-text="wangzhiy@tongji.edu.cn">
+                <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
+              </button>
+            </span>
+          </li>
+          <li>
+            <span class="contact__k">GitHub</span>
+            <span class="contact__v"><a href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">github.com/Yuwangzhi</a></span>
+          </li>
+          <li>
+            <span class="contact__k"><span class="lang-en">Scholar</span><span class="lang-zh">谷歌学术</span></span>
+            <span class="contact__v"><a href="https://scholar.google.com/citations?user=VDft85IAAAAJ&hl=en" target="_blank" rel="noopener">Wangzhi Yu (Google Scholar)</a></span>
+          </li>
+          <li>
+            <span class="contact__k"><span class="lang-en">Lab</span><span class="lang-zh">课题组</span></span>
+            <span class="contact__v"><a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a> · <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener"><span class="lang-en">Prof. Dawei Cheng</span><span class="lang-zh">程大伟教授主页</span></a></span>
+          </li>
+          <li>
+            <span class="contact__k"><span class="lang-en">Location</span><span class="lang-zh">地址</span></span>
+            <span class="contact__v"><span class="lang-en">Jiading Campus, Tongji University, Shanghai, China</span><span class="lang-zh">中国 · 上海市 同济大学嘉定校区</span></span>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year">2026</span> Wangzhi Yu · Tongji University</p>
+    <p>
+      © <span id="year">2026</span>
+      <span class="lang-en">Wangzhi Yu · Tongji University · Hosted on GitHub Pages</span>
+      <span class="lang-zh">余望之 · 同济大学 · 托管于 GitHub Pages</span>
+    </p>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

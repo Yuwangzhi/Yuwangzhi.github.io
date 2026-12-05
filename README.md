@@ -2,38 +2,34 @@
 
 Personal academic homepage for **Wangzhi Yu (余望之)**, Ph.D. Student at Tongji University.
 
-🔗 **Live site:** https://yuwangzhi.github.io
+- **Live site:** https://yuwangzhi.github.io
 
-A single-page, dependency-free static site (plain HTML + CSS + a little vanilla JS) in an
-editorial/print style — warm-white paper (#faf9f6), serif headings (Charter/Georgia),
-wine-red accent (#8b2332), dark-mode support via `prefers-color-scheme`. Hosted on GitHub Pages.
+A single-page, dependency-free static site (plain HTML + CSS + vanilla JS) designed in an editorial academic style — warm paper ivory (`#f8f7f3`), refined serif display typography, Tongji/FinPeak burgundy accent (`#8b2332`), instant **EN / 中文** bilingual switching, manual + system Light/Dark theme support, publication filtering, collapsible bilingual abstracts, and one-click BibTeX & email copy. Zero external font or CDN dependencies for fast loading worldwide.
 
 ## Structure
 
-```
+```text
 .
-├── index.html      # all page content
-├── styles.css      # design tokens + layout (light/dark via prefers-color-scheme)
-├── script.js       # dynamic footer year
-├── favicon.svg      # "WY" monogram
+├── index.html      # Bilingual (EN / 中文) page content & structured sections
+├── styles.css      # Editorial design tokens, responsive layout & light/dark themes
+├── script.js       # Language toggle, theme toggle, publication filters, BibTeX/email copy & scroll-spy
+├── favicon.svg     # "WY" monogram
 ├── assets/
-│   └── avatar.jpg  # profile photo
-└── .nojekyll       # serve files as-is (no Jekyll build)
+│   └── avatar.jpg  # Profile photo
+└── .nojekyll       # Serve static files directly on GitHub Pages
 ```
 
 ## How to update
 
-- **Photo:** replace `assets/avatar.jpg` (a square image works best).
-- **Publications:** edit the `<li class="pub">` entries in `index.html`; each entry contains a
-  `<details>` block for the collapsible Abstract.
-- **Research interests:** edit the `<span>` elements inside `<p class="interests">` in `index.html`.
-- **Colors / spacing:** tweak the CSS variables at the top of `styles.css`.
+- **Photo:** replace `assets/avatar.jpg` (a square image works best; focal crop can be tuned via `.avatar-frame img` in `styles.css`).
+- **News & Publications:** edit entries in `index.html` (provide both `.t-en` and `.t-zh` spans for bilingual parity, and set `data-category="published"` or `data-category="preprint"` on publication cards).
+- **Colors / typography:** customize the CSS custom properties at the top of `styles.css`.
 
 Push to `main` and GitHub Pages redeploys automatically.
 
 ## Local preview
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 # then open http://localhost:8000
 ```
