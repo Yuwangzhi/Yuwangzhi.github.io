@@ -120,11 +120,11 @@
     });
   });
 
-  /* ---------- Scroll-spy active nav highlight ---------- */
+  /* ---------- Scroll-spy active nav highlight (desktop + mobile) ---------- */
   const sections = ['about', 'news', 'publications', 'projects', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
-  const navLinks = document.querySelectorAll('.topbar__links a[data-nav]');
+  const navLinks = document.querySelectorAll('.topbar__links a[data-nav], .mobile-subnav a[data-nav]');
   if ('IntersectionObserver' in window && sections.length) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
