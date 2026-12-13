@@ -85,7 +85,7 @@
   let current;
   function markSection() {
     const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
-    const top = bar.offsetHeight + innerHeight * .18;
+    const top = bar.offsetHeight + Math.min(innerHeight * .18, 120);
     let index = 0;
     sections.forEach((section, i) => {
       if (section.getBoundingClientRect().top <= top) index = i;
@@ -149,4 +149,38 @@
       }
     });
   }
+})();
+
+// Load the full-resolution figure only on request.
+(() => {
+  const dialog = document.getElementById('figure-view');
+  const picture = dialog.querySelector('img');
+  const zoom = document.getElementById('zoom');
+  const viewport = dialog.querySelector('.viewport');
+  const original = dialog.querySelector('.source');
+  const title = document.getElementById('figure-title');
+
+  function setZoom(on) {
+    zoom.setAttribute('aria-pressed', String(on));
+    viewport.classList.toggle('actual', on);
+    viewport.scrollTo(0, 0);
+  }
+
+  for (const figure of document.querySelectorAll('.figure')) {
+    figure.addEventListener('click', () => {
+      title.textContent = figure.dataset.title;
+      picture.alt = document.documentElement.dataset.lang === 'zh'
+        ? figure.dataset.title + ' 论文配图' : figure.dataset.title + ' overview';
+      picture.src = figure.dataset.image;
+      original.href = figure.dataset.image;
+      setZoom(false);
+      dialog.showModal();
+    });
+  }
+
+  zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('actual')));
+  picture.addEventListener('click', () => zoom.click());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
 })();
