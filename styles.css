@@ -7,6 +7,7 @@
   --muted: #646469;
   --rule: #dedee2;
   --accent: #0066cc;
+  --highlight: #c52335;
   --bar: #ffffffeb;
   --bar-height: 56px;
 }
@@ -20,6 +21,7 @@
   --muted: #a1a1a6;
   --rule: #38383b;
   --accent: #2997ff;
+  --highlight: #ff777e;
   --bar: #000000de;
 }
 
@@ -168,6 +170,15 @@ h1 small { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 
 .news-list li:lang(zh-CN) { grid-template-columns: 105px 1fr; }
 .news-list time { font-size: 14px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
 .news-list a { font-weight: 500; }
+.news-list .news-paper {
+  color: var(--highlight);
+  font-weight: 700;
+  text-decoration-color: currentColor;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.news-list .news-paper:hover { text-decoration-color: currentColor; }
 
 /* Publications */
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
@@ -202,7 +213,14 @@ h1 small { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 
 .pub h3 a:hover { color: var(--accent); text-decoration: none; }
 .pub__authors { margin-block: 7px 2px; color: var(--body); }
 .pub__authors sup { line-height: 0; }
-.pub-author--me { color: var(--text); font-weight: 650; }
+.pub-author--me {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  white-space: nowrap;
+}
 .venue strong { color: var(--body); font-weight: 500; }
 .venue, .pub__note { display: inline; font-size: 13px; color: var(--muted); }
 .pub__note::before { content: "· "; }
