@@ -1,139 +1,152 @@
-(function () {
+(() => {
   const root = document.documentElement;
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const bar = document.querySelector('.topbar');
+  const menu = document.getElementById('menu-toggle');
+  const nav = document.getElementById('navigation');
+  const lang = document.getElementById('lang-toggle');
+  const theme = document.getElementById('theme-toggle');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const filters = document.querySelector('.filters');
+  const emailCopy = document.querySelector('[data-copy-target="email-address"]');
+  const toast = document.getElementById('toast');
+  const localize = (en, zh) => root.dataset.lang === 'zh' ? zh : en;
 
-  /* ---------- Toast notification ---------- */
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
-  function showToast(enMsg, zhMsg) {
-    if (!toastEl) return;
-    const isZh = root.getAttribute('data-lang') === 'zh';
-    toastEl.textContent = isZh ? zhMsg : enMsg;
-    toastEl.classList.add('is-show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 1800);
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
   }
 
-  /* ---------- Bilingual EN / 中文 toggle ---------- */
-  function setLang(lang, announce) {
-    const next = lang === 'zh' ? 'zh' : 'en';
-    root.setAttribute('data-lang', next);
+  function syncLabels() {
+    document.title = localize('Wangzhi Yu (余望之) · Tongji University', '余望之 (Wangzhi Yu) · 同济大学');
+    nav.setAttribute('aria-label', localize('Main', '主导航'));
+    menu.setAttribute('aria-label', localize('Menu', '菜单'));
+    theme.setAttribute('aria-label', localize('Dark mode', '深色模式'));
+    filters.setAttribute('aria-label', localize('Filter publications', '筛选论文'));
+    emailCopy.setAttribute('aria-label', localize('Copy email address', '复制邮箱地址'));
+    emailCopy.title = emailCopy.getAttribute('aria-label');
+  }
+
+  lang.addEventListener('click', () => {
+    const next = localize('zh', 'en');
+    root.dataset.lang = next;
     root.lang = next === 'zh' ? 'zh-CN' : 'en';
-    document.title = next === 'zh'
-      ? '余望之 (Wangzhi Yu) · 同济大学'
-      : 'Wangzhi Yu (余望之) · Tongji University';
-    try { localStorage.setItem('wy_lang', next); } catch (e) {}
-    if (announce) {
-      showToast('Switched to English', '已切换为中文');
+    save('wy_lang', next);
+    const url = new URL(location.href);
+    if (url.protocol !== 'file:' && url.searchParams.has('lang')) {
+      url.searchParams.set('lang', next);
+      history.replaceState(null, '', url);
     }
-  }
-
-  const langBtn = document.getElementById('lang-toggle');
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      const cur = root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
-      setLang(cur === 'en' ? 'zh' : 'en', true);
-    });
-  }
-  // Sync initial <title> on load
-  setLang(root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en', false);
-
-  /* ---------- Light / Dark theme toggle ---------- */
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      const next = isDark ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('wy_theme', next); } catch (e) {}
-    });
-  }
-
-  /* ---------- Publication category filters ---------- */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const pubItems = document.querySelectorAll('.pub');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      pubItems.forEach((item) => {
-        const cats = (item.getAttribute('data-cat') || '').split(/\s+/);
-        item.hidden = filter !== 'all' && !cats.includes(filter);
-      });
-    });
+    syncLabels();
   });
+  syncLabels();
 
-  /* ---------- Abstract & BibTeX drawers ---------- */
-  document.querySelectorAll('[data-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-toggle');
-      const drawer = document.getElementById(id);
-      if (!drawer) return;
-      const willOpen = drawer.hidden;
-      // Close sibling drawer inside the same publication card
-      const pub = btn.closest('.pub__body');
-      if (pub && willOpen) {
-        pub.querySelectorAll('.pub__drawer').forEach((d) => { d.hidden = true; });
-        pub.querySelectorAll('[data-toggle]').forEach((b) => b.classList.remove('is-open'));
+  function syncTheme() {
+    if (root.hasAttribute('data-system-theme')) {
+      root.dataset.theme = systemDark.matches ? 'dark' : 'light';
+    }
+    theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  }
+  systemDark.addEventListener('change', syncTheme);
+  theme.addEventListener('click', () => {
+    delete root.dataset.systemTheme;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('wy_theme', root.dataset.theme);
+    syncTheme();
+  });
+  syncTheme();
+
+  function setMenu(open) {
+    bar.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.querySelector('path').setAttribute('d', open ? 'M5 5l14 14M5 19 19 5' : 'M3 8.5h18M3 15.5h18');
+  }
+  menu.addEventListener('click', () => {
+    const open = !bar.classList.contains('is-open');
+    setMenu(open);
+    if (open) nav.querySelector('a').focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && bar.classList.contains('is-open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (bar.classList.contains('is-open') && !menu.contains(event.target)) setMenu(false);
+  });
+  bar.addEventListener('focusout', event => {
+    if (event.relatedTarget && !bar.contains(event.relatedTarget)) setMenu(false);
+  });
+  matchMedia('(max-width: 800px)').addEventListener('change', () => setMenu(false));
+
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current;
+  function markSection() {
+    const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
+    const top = bar.offsetHeight + innerHeight * .18;
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= top) index = i;
+    });
+    if (atEnd) index = location.hash === '#projects' ? links.length - 2 : links.length - 1;
+    if (current === links[index]) return;
+    current?.removeAttribute('aria-current');
+    current = links[index];
+    current.setAttribute('aria-current', 'location');
+  }
+  window.addEventListener('scroll', markSection, { passive: true });
+  window.addEventListener('hashchange', markSection);
+  new ResizeObserver(markSection).observe(document.body);
+
+  const papers = document.querySelectorAll('.pub');
+  for (const button of filters.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      for (const other of filters.querySelectorAll('button')) {
+        other.setAttribute('aria-pressed', String(button === other));
       }
-      drawer.hidden = !willOpen;
-      btn.classList.toggle('is-open', willOpen);
+      for (const paper of papers) {
+        paper.hidden = filter !== 'all' && paper.dataset.cat !== filter;
+      }
     });
-  });
-
-  /* ---------- Copy BibTeX / Email ---------- */
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    return Promise.resolve();
   }
 
-  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const el = document.getElementById(btn.getAttribute('data-copy-target'));
-      if (!el) return;
-      copyText(el.textContent.trim()).then(() => showToast('BibTeX copied', 'BibTeX 已复制'));
-    });
-  });
-
-  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const txt = btn.getAttribute('data-copy-text');
-      if (!txt) return;
-      copyText(txt).then(() => showToast('Email copied', '邮箱已复制'));
-    });
-  });
-
-  /* ---------- Scroll-spy active nav highlight (desktop + mobile) ---------- */
-  const sections = ['about', 'news', 'publications', 'projects', 'contact']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-  const navLinks = document.querySelectorAll('.topbar__links a[data-nav], .mobile-subnav a[data-nav]');
-  if ('IntersectionObserver' in window && sections.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('data-nav') === id));
+  for (const paper of papers) {
+    const toggles = paper.querySelectorAll('button[aria-controls]');
+    for (const button of toggles) {
+      button.addEventListener('click', () => {
+        for (const toggle of toggles) {
+          const drawer = document.getElementById(toggle.getAttribute('aria-controls'));
+          const open = toggle === button && drawer.hidden;
+          drawer.hidden = !open;
+          toggle.setAttribute('aria-expanded', String(open));
         }
       });
-    }, { rootMargin: '-22% 0px -65% 0px' });
-    sections.forEach((s) => observer.observe(s));
+    }
+  }
+
+  let timer;
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('is-show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('is-show'), 2200);
+  }
+  for (const button of document.querySelectorAll('[data-copy-target]')) {
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copyTarget);
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim());
+        notify(button === emailCopy ? localize('Email copied', '邮箱已复制') : localize('BibTeX copied', 'BibTeX 已复制'));
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        notify(localize('Text selected. Copy manually.', '已选中文本，请手动复制'));
+      }
+    });
   }
 })();

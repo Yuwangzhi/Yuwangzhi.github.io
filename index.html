@@ -2,312 +2,180 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Wangzhi Yu (余望之) · Tongji University</title>
-  <meta name="description" content="Wangzhi Yu (余望之) — Ph.D. student at Tongji University, advised by Prof. Dawei Cheng. Research on financial time series forecasting, peak-aware load forecasting, and spatio-temporal data mining." />
+  <meta name="description" content="Wangzhi Yu (余望之), Ph.D. student at Tongji University. Research on time series forecasting and spatio-temporal data mining in finance, energy and traffic." />
   <meta name="author" content="Wangzhi Yu" />
-
-  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Wangzhi Yu (余望之) · Tongji University" />
-  <meta property="og:description" content="Ph.D. student at Tongji University. Research on financial time series forecasting, spatio-temporal data mining, and LLMs for time series." />
-  <meta property="og:url" content="https://yuwangzhi.github.io" />
+  <meta property="og:description" content="Research on time series forecasting and spatio-temporal data mining in finance, energy and traffic." />
+  <meta property="og:url" content="https://yuwangzhi.github.io/" />
   <meta property="og:image" content="https://yuwangzhi.github.io/assets/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
-
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
   <script>
-    // Apply saved theme and language before first paint to prevent flicker
-    (function () {
+    // Apply preferences before the first paint, even when storage is unavailable.
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(location.search).get('lang');
+      let lang, theme;
       try {
-        var t = localStorage.getItem('wy_theme');
-        if (t === 'dark' || t === 'light') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-        var q = new URLSearchParams(window.location.search).get('lang');
-        var l = (q === 'zh' || q === 'en') ? q : localStorage.getItem('wy_lang');
-        if (l === 'zh' || l === 'en') {
-          document.documentElement.setAttribute('data-lang', l);
-          document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-        }
-      } catch (e) {}
+        lang = localStorage.getItem('wy_lang');
+        theme = localStorage.getItem('wy_theme');
+      } catch {}
+      if (['dark', 'light'].includes(theme)) {
+        root.dataset.theme = theme;
+      } else {
+        root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.dataset.systemTheme = '';
+      }
+      if (['zh', 'en'].includes(query)) lang = query;
+      if (lang === 'zh') {
+        root.dataset.lang = 'zh';
+        root.lang = 'zh-CN';
+      }
     })();
   </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <!-- Sticky Top Navigation -->
-  <nav class="topbar" aria-label="Primary navigation">
-    <div class="topbar__inner">
-      <a class="topbar__brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">WY</span>
-        <span class="brand-name">
-          <span class="lang-en">Wangzhi Yu</span>
-          <span class="lang-zh">余望之</span>
-        </span>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6.5 8 6a1.7 1.7 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="14" rx="2.5"/><path d="M5 16H4.5A1.5 1.5 0 0 1 3 14.5v-10A2.5 2.5 0 0 1 5.5 2h8A2.5 2.5 0 0 1 16 4.5V5"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#top" class="wordmark" aria-label="Wangzhi Yu · 余望之">
+        <svg viewBox="0 0 56 28" width="51" height="26" aria-hidden="true">
+          <path fill="currentColor" d="M0 3h5.8l4.1 15.1L14.3 3h4.8l4.4 15.1L27.6 3H33l-6.7 22h-5.4L16.6 11 12.3 25H6.8zM33.5 3h6.3l5.1 9 5.2-9H56l-8.5 14v8H42v-8z"/>
+        </svg>
       </a>
-
-      <div class="topbar__links">
-        <a href="#about" data-nav="about"><span class="lang-en">About</span><span class="lang-zh">简介</span></a>
-        <a href="#news" data-nav="news"><span class="lang-en">News</span><span class="lang-zh">动态</span></a>
-        <a href="#publications" data-nav="publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
-        <a href="#projects" data-nav="projects"><span class="lang-en">Open Source</span><span class="lang-zh">开源</span></a>
-        <a href="#contact" data-nav="contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
-      </div>
-
-      <div class="topbar__controls">
-        <button id="lang-toggle" class="ctrl-btn lang-btn" type="button" aria-label="Switch language (English / 中文)" title="Switch between English and 中文">
-          <span class="lang-opt" data-opt="en">EN</span>
-          <span class="lang-opt" data-opt="zh">中文</span>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about"><span class="lang-en">About</span><span class="lang-zh">简介</span></a>
+        <a href="#news"><span class="lang-en">News</span><span class="lang-zh">动态</span></a>
+        <a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="#projects"><span class="lang-en">Open Source</span><span class="lang-zh">开源</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
+      </nav>
+      <div class="controls">
+        <button id="lang-toggle" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+          <span class="lang-en" lang="zh-CN">中文</span><span class="lang-zh" lang="en">EN</span>
         </button>
-        <button id="theme-toggle" class="ctrl-btn icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme">
-          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button id="theme-toggle" type="button" aria-label="Dark mode">
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 13.1A9.5 9.5 0 1 1 10.9 2.5a8 8 0 0 0 10.6 10.6Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.8 1.8m11.4 11.4 1.8 1.8M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8"/></svg>
+        </button>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18M3 15.5h18"/></svg>
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- Mobile-only quick-jump navigation strip -->
-    <div class="mobile-subnav" aria-label="Section shortcuts">
-      <a href="#about" data-nav="about"><span class="lang-en">About</span><span class="lang-zh">简介</span></a>
-      <a href="#news" data-nav="news"><span class="lang-en">News</span><span class="lang-zh">动态</span></a>
-      <a href="#publications" data-nav="publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
-      <a href="#projects" data-nav="projects"><span class="lang-en">Open Source</span><span class="lang-zh">开源</span></a>
-      <a href="#contact" data-nav="contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
-    </div>
-  </nav>
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <img class="avatar" src="assets/avatar.jpg" alt="" width="108" height="108" fetchpriority="high" />
+        <h1 id="name"><span class="lang-en">Wangzhi Yu</span><span class="lang-zh">余望之</span></h1>
+        <p class="role">
+          <span class="lang-en">Ph.D. Student at <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">Tongji University</a></span>
+          <span class="lang-zh"><a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">同济大学</a>在读博士生</span>
+        </p>
+        <p class="focus">
+          <span class="lang-en">Time series forecasting and spatio-temporal data mining</span>
+          <span class="lang-zh">时间序列预测与时空数据挖掘</span>
+        </p>
+        <div class="hero-links">
+          <a class="primary" href="mailto:wangzhiy@tongji.edu.cn">
+            <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+            <span class="lang-en">Email me</span><span class="lang-zh">联系我</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=VDft85IAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+            <span class="lang-en">Google Scholar</span><span class="lang-zh">谷歌学术</span>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">
+            GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true"></div>
+    </header>
 
-  <!-- Adaptive Workspace Shell: Sticky Profile Rail + Main Flow on Desktop, Single-Column Masthead on Tablet/Mobile -->
-  <div id="top" class="page-shell">
-    <aside class="profile-rail" aria-label="Profile overview">
-      <header class="profile-card">
-        <div class="profile-card__identity">
-          <div class="hero__photo-wrap">
-            <img class="hero__photo" src="assets/avatar.jpg" alt="Avatar of Wangzhi Yu" width="136" height="136" />
-          </div>
+    <section id="about" class="wrap split bio">
+      <h2><span class="lang-en">About me</span><span class="lang-zh">个人简介</span></h2>
+      <div class="lang-en" lang="en">
+        <p>I’m Wangzhi Yu <span lang="zh-CN">(余望之)</span>, a doctoral student in Tongji University’s <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">School of Computer Science and Technology</a>. My advisor is <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">Prof. Dawei Cheng</a> at <a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a>.</p>
+        <p>I study how forecasts of stock price peaks and valleys can guide stock selection. I also work on forecasting peak electricity demand, using graph neural networks to predict traffic flow, and applying large language models to time series.</p>
+      </div>
+      <div class="lang-zh" lang="zh-CN">
+        <p>我是余望之（Wangzhi Yu），同济大学<a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">计算机科学与技术学院</a>博士生，师从<a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">程大伟教授</a>，在 <a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a> 开展研究。</p>
+        <p>我研究如何预测持有期内的股价峰谷来辅助选股，以及如何预测用电高峰的时间和负荷。我也关注图神经网络在交通流预测中的应用，以及大语言模型在时序分析中的应用。</p>
+      </div>
+    </section>
 
-          <div class="profile-card__heading">
-            <div class="hero__eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="lang-en">Ph.D. Student · Tongji</span>
-              <span class="lang-zh">在读博士生 · 同济大学</span>
-            </div>
+    <section id="news" class="wrap split block">
+      <h2><span class="lang-en">News</span><span class="lang-zh">最新动态</span></h2>
+      <ul class="news-list" role="list">
+        <li>
+          <time datetime="2026-12"><span class="lang-en">Dec 2026</span><span class="lang-zh">2026 年 12 月</span></time>
+          <p class="lang-en">My first-author paper <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak</a> was accepted to the main technical track of <strong>AAAI 2027</strong> (13.2% acceptance rate).</p>
+          <p class="lang-zh">我的第一作者论文 <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak</a> 获 <strong>AAAI 2027</strong> 主会录用，录用率为 13.2%。</p>
+        </li>
+        <li>
+          <time datetime="2026-05"><span class="lang-en">May 2026</span><span class="lang-zh">2026 年 5 月</span></time>
+          <p class="lang-en">We released <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">PeakFocus</a> on arXiv. It predicts the timing and magnitude of peak electricity demand at multiple time scales.</p>
+          <p class="lang-zh">我们在 arXiv 发布了 <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">PeakFocus</a>，用统一的多尺度框架预测用电负荷峰值出现的时刻和强度。</p>
+        </li>
+        <li>
+          <time datetime="2026-01"><span class="lang-en">Jan 2026</span><span class="lang-zh">2026 年 1 月</span></time>
+          <p class="lang-en">We posted the second version of our survey on <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">LLMs for time series analysis</a> on TechRxiv, with a companion <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">reading list</a>.</p>
+          <p class="lang-zh">我们在 TechRxiv 发布了综述论文 <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">LLMs for Time Series Analysis</a> 第二版，同步维护<a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">开源文献库</a>。</p>
+        </li>
+      </ul>
+    </section>
 
-            <h1 class="hero__name">
-              <span class="lang-en">Wangzhi Yu <span class="hero__alt">余望之</span></span>
-              <span class="lang-zh">余望之 <span class="hero__alt">Wangzhi Yu</span></span>
-            </h1>
+    <section id="publications" class="papers block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><span class="lang-en">Publications</span><span class="lang-zh">学术论文</span></h2>
+          <div class="filters" role="group" aria-label="Filter publications">
+            <button type="button" data-filter="all" aria-pressed="true"><span class="lang-en">All</span><span class="lang-zh">全部</span></button>
+            <button type="button" data-filter="published" aria-pressed="false"><span class="lang-en">Peer-reviewed</span><span class="lang-zh">已录用或发表</span></button>
+            <button type="button" data-filter="preprint" aria-pressed="false"><span class="lang-en">Preprints</span><span class="lang-zh">预印本</span></button>
           </div>
         </div>
-
-        <div class="profile-card__details">
-          <p class="hero__affil">
-            <span class="lang-en">
-              <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">School of Computer Science and Technology</a>,
-              <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener" class="nowrap">Tongji University</a>
-            </span>
-            <span class="lang-zh">
-              <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">同济大学</a>
-              <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">计算机科学与技术学院</a>
-            </span>
-          </p>
-
-          <p class="hero__advisor">
-            <span class="lang-en">
-              Advised by Prof. <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">Dawei Cheng</a>
-              · <a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a>
-            </span>
-            <span class="lang-zh">
-              导师：<a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">程大伟 教授</a>
-              · <a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a>
-            </span>
-          </p>
-
-          <div class="hero__actions">
-            <a class="pill-btn pill-btn--primary" href="mailto:wangzhiy@tongji.edu.cn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span class="lang-en">Email</span>
-              <span class="lang-zh">邮箱</span>
-            </a>
-            <a class="pill-btn" href="https://scholar.google.com/citations?user=VDft85IAAAAJ&hl=en" target="_blank" rel="noopener">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              <span class="lang-en">Scholar</span>
-              <span class="lang-zh">谷歌学术</span>
-            </a>
-            <a class="pill-btn" href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a class="pill-btn" href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              <span>TongjiFinLab</span>
-            </a>
-          </div>
-
-          <div class="profile-card__meta">
-            <div class="meta-line">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span class="lang-en">Shanghai, China</span>
-              <span class="lang-zh">中国 · 上海（嘉定校区）</span>
-            </div>
-            <div class="meta-line">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <a href="mailto:wangzhiy@tongji.edu.cn">wangzhiy@tongji.edu.cn</a>
-              <button class="inline-copy inline-copy--compact" type="button" data-copy-text="wangzhiy@tongji.edu.cn" aria-label="Copy email address">
-                <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-    </aside>
-
-    <main class="content-flow">
-      <!-- About & Research Interests -->
-      <section id="about" class="section section--first">
-        <div class="section__head">
-          <h2 class="section__title">
-            <span class="lang-en">About</span>
-            <span class="lang-zh">个人简介</span>
-          </h2>
-        </div>
-
-        <div class="surface-card">
-          <div class="prose lang-en">
-            <p>
-              I am a Ph.D. student in the <a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">School of Computer Science and Technology</a> at
-              <strong>Tongji University</strong>, advised by Prof.
-              <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">Dawei Cheng</a>.
-              My research focuses on <strong>time series forecasting</strong> and
-              <strong>spatio-temporal data mining</strong>, with applications to financial markets,
-              electricity load scheduling, and urban traffic flow prediction.
-            </p>
-            <p>
-              My recent work explores <strong>financial peak–valley forecasting</strong> (bridging the target–decision gap in cross-sectional stock selection),
-              <strong>peak-aware electricity load forecasting</strong>, and <strong>large language models for time series analysis</strong>.
-            </p>
-          </div>
-
-          <div class="prose lang-zh">
-            <p>
-              我是<a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener">同济大学</a><a href="https://cs.tongji.edu.cn/" target="_blank" rel="noopener">计算机科学与技术学院</a>的在读博士生，师从
-              <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener">程大伟教授</a>。我的研究方向聚焦于<strong>时间序列预测</strong>与<strong>时空数据挖掘</strong>，应用场景涵盖金融市场量化建模、电力负荷调度以及城市交通流预测。
-            </p>
-            <p>
-              近期研究主要围绕<strong>金融峰谷预测</strong>（弥合横截面选股中的目标—决策差距）、<strong>峰值感知电力负荷预测</strong>，以及<strong>大语言模型在时间序列分析中的应用</strong>展开。
-            </p>
-          </div>
-
-          <div class="interests" aria-label="Research interests">
-            <span class="chip"><span class="lang-en">Time Series Forecasting</span><span class="lang-zh">时间序列预测</span></span>
-            <span class="chip chip--accent"><span class="lang-en">Financial Time Series</span><span class="lang-zh">金融时间序列</span></span>
-            <span class="chip"><span class="lang-en">Spatio-temporal Data Mining</span><span class="lang-zh">时空数据挖掘</span></span>
-            <span class="chip"><span class="lang-en">Electricity Load Forecasting</span><span class="lang-zh">电力负荷预测</span></span>
-            <span class="chip"><span class="lang-en">Graph Neural Networks</span><span class="lang-zh">图神经网络</span></span>
-            <span class="chip"><span class="lang-en">LLMs for Time Series</span><span class="lang-zh">大语言模型 × 时序</span></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- News -->
-      <section id="news" class="section">
-        <div class="section__head">
-          <h2 class="section__title">
-            <span class="lang-en">News</span>
-            <span class="lang-zh">最新动态</span>
-          </h2>
-        </div>
-
-        <ul class="news-list" role="list">
-          <li class="news-item">
-            <time class="news-date">2026.12</time>
-            <div class="news-body">
-              <span class="lang-en">
-                One first-author paper <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener"><strong>FinPeak</strong></a> has been accepted to <strong>AAAI 2027</strong> (Main Technical Track, CCF-A, <strong>13.2%</strong> acceptance rate)!
-              </span>
-              <span class="lang-zh">
-                第一作者论文 <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener"><strong>FinPeak</strong></a> 被 <strong>AAAI 2027</strong> 主会录用（CCF-A 类顶级会议，录用率 <strong>13.2%</strong>）！
-              </span>
-            </div>
-          </li>
-          <li class="news-item">
-            <time class="news-date">2026.05</time>
-            <div class="news-body">
-              <span class="lang-en">
-                Released <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener"><strong>PeakFocus</strong></a> on arXiv — a unified multi-scale framework bridging peak localization and intensity regression for electricity load forecasting.
-              </span>
-              <span class="lang-zh">
-                在 arXiv 发布论文 <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener"><strong>PeakFocus</strong></a>，提出面向电力负荷预测的统一多尺度峰值定位与强度回归框架。
-              </span>
-            </div>
-          </li>
-          <li class="news-item">
-            <time class="news-date">2026.01</time>
-            <div class="news-body">
-              <span class="lang-en">
-                Published v2 of our survey <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener"><strong>LLMs for Time Series Analysis</strong></a> on TechRxiv alongside the <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">Awesome Time Series Forecasting</a> paper list.
-              </span>
-              <span class="lang-zh">
-                在 TechRxiv 发布综述论文 <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener"><strong>LLMs for Time Series Analysis (v2)</strong></a>，并同步维护 <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">Awesome Time Series Forecasting</a> 开源文献库。
-              </span>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Publications -->
-      <section id="publications" class="section">
-        <div class="section__head section__head--row">
-          <div>
-            <h2 class="section__title">
-              <span class="lang-en">Publications</span>
-              <span class="lang-zh">学术论文</span>
-            </h2>
-            <p class="section__note">
-              <span class="lang-en">Underline marks me; ★ marks advisor. Ranks follow the CCF recommendation list.</span>
-              <span class="lang-zh">下划线标示本人，★ 标示指导教师；会议/期刊分级参照中国计算机学会（CCF）推荐目录。</span>
-            </p>
-          </div>
-
-          <div class="filter-bar" role="tablist" aria-label="Filter publications">
-            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
-              <span class="lang-en">All (5)</span><span class="lang-zh">全部 (5)</span>
-            </button>
-            <button class="filter-btn" type="button" data-filter="published" role="tab" aria-selected="false">
-              <span class="lang-en">Peer-Reviewed (3)</span><span class="lang-zh">正式录用/发表 (3)</span>
-            </button>
-            <button class="filter-btn" type="button" data-filter="preprint" role="tab" aria-selected="false">
-              <span class="lang-en">Preprints (2)</span><span class="lang-zh">预印本 (2)</span>
-            </button>
-          </div>
-        </div>
-
+        <p class="paper-note">
+          <span class="lang-en">My name is underlined. An asterisk (*) marks my advisor. Rankings follow the CCF list.</span>
+          <span class="lang-zh">下划线标示本人，星号（*）标示导师。会议与期刊分级参照中国计算机学会（CCF）推荐目录。</span>
+        </p>
         <ol class="pubs" role="list">
           <!-- 2027 · FinPeak -->
-          <li class="pub pub--featured" data-cat="published first">
-            <div class="pub__year">2027</div>
+          <li class="pub" data-cat="published">
+            <div class="pub__source">
+              <strong>AAAI</strong>
+              <span>2027 · CCF-A</span>
+            </div>
             <div class="pub__body">
-              <a class="pub__title" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
-                FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak–Valley Forecasting
-              </a>
+              <h3><a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak–Valley Forecasting</a></h3>
               <p class="pub__authors">
-                <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Kerun Zhu, Junsong Yuan, <span class="pub-author--advisor">Dawei Cheng</span>
+                <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Kerun Zhu, Junsong Yuan, Dawei Cheng<sup>*</sup>
               </p>
               <p class="pub__venue">
-                <span class="lang-en">Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027 · Acceptance rate: 13.2%</span>
-                <span class="lang-zh">AAAI 人工智能顶级国际会议（AAAI 2027）主会 · 录用率 13.2%</span>
+                <span class="lang-en">AAAI Conference on Artificial Intelligence · Main Technical Track · Accepted (13.2%)</span>
+                <span class="lang-zh">AAAI 人工智能会议主会录用 · 录用率 13.2%</span>
               </p>
-              <div class="pub__meta">
-                <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
-                <span class="tag tag--ccf-a">CCF-A</span>
-                <span class="tag">AAAI 2027</span>
-              </div>
+              <p class="pub__note"><span class="lang-en">First author</span><span class="lang-zh">第一作者</span></p>
               <div class="pub__actions">
-                <a class="act-link" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">GitHub</a>
-                <button class="act-btn" type="button" data-toggle="abs-finpeak">
+                <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <button type="button" aria-controls="abs-finpeak" aria-expanded="false">
                   <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
                 </button>
-                <button class="act-btn" type="button" data-toggle="bib-finpeak">BibTeX</button>
+                <button type="button" aria-controls="bib-finpeak" aria-expanded="false">BibTeX</button>
               </div>
               <div id="abs-finpeak" class="pub__drawer" hidden>
                 <p class="lang-en">
@@ -317,10 +185,10 @@
                   现有金融时间序列预测主要分为价格涨跌/趋势分类与终点收益回归两类，均将整个持有窗口压缩为单一标签或终点值，忽略了选股时最关键的两个量——窗口内峰值（可达最大上行）与窗口内谷值（必须承受的最深回撤）。本文提出双头框架 FinPeak：(i) 提出金融峰谷预测（FPVF）任务，将窗口内峰值与谷值作为成对目标联合监督；(ii) 采用共享 Transformer 编码器与双头 MLP 解码器，分别生成刻画机会的峰值分数与刻画风险的谷值分数；(iii) 提出包含峰值中性化、谷值惩罚与谷值过滤的机会—风险感知协议构建 TopK 组合。在 CSI300、NASDAQ100 与 CSI500 上的实验表明，FinPeak 显著提升了收益与风险调整表现。
                 </p>
               </div>
-              <div id="bib-finpeak" class="pub__drawer pub__drawer--code" hidden>
+              <div id="bib-finpeak" class="pub__drawer" hidden>
                 <div class="code-head">
                   <span>BibTeX</span>
-                  <button class="copy-btn" type="button" data-copy-target="bib-finpeak-code">
+                  <button type="button" data-copy-target="bib-finpeak-code">
                     <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
                   </button>
                 </div>
@@ -335,30 +203,28 @@
           </li>
 
           <!-- 2026 · PeakFocus -->
-          <li class="pub" data-cat="preprint first">
-            <div class="pub__year">2026</div>
+          <li class="pub" data-cat="preprint">
+            <div class="pub__source">
+              <strong>arXiv</strong>
+              <span>2026</span>
+            </div>
             <div class="pub__body">
-              <a class="pub__title" href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">
-                PeakFocus: Bridging Peak Localization and Intensity Regression via a Unified Multi-Scale Framework for Electricity Load Forecasting
-              </a>
+              <h3><a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">PeakFocus: Bridging Peak Localization and Intensity Regression via a Unified Multi-Scale Framework for Electricity Load Forecasting</a></h3>
               <p class="pub__authors">
-                <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Qing Zhao, Yiwen Jiang, <span class="pub-author--advisor">Dawei Cheng</span>
+                <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Qing Zhao, Yiwen Jiang, Dawei Cheng<sup>*</sup>
               </p>
               <p class="pub__venue">
-                <span class="lang-en">arXiv preprint arXiv:2605.21550</span>
-                <span class="lang-zh">arXiv 预印本 arXiv:2605.21550</span>
+                <span class="lang-en">Preprint · arXiv:2605.21550</span>
+                <span class="lang-zh">预印本 · arXiv:2605.21550</span>
               </p>
-              <div class="pub__meta">
-                <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
-                <span class="tag"><span class="lang-en">Preprint</span><span class="lang-zh">预印本</span></span>
-              </div>
+              <p class="pub__note"><span class="lang-en">First author</span><span class="lang-zh">第一作者</span></p>
               <div class="pub__actions">
-                <a class="act-link" href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">arXiv</a>
-                <a class="act-link" href="https://arxiv.org/pdf/2605.21550" target="_blank" rel="noopener">PDF</a>
-                <button class="act-btn" type="button" data-toggle="abs-peakfocus">
+                <a href="https://arxiv.org/abs/2605.21550" target="_blank" rel="noopener">arXiv <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <a href="https://arxiv.org/pdf/2605.21550" target="_blank" rel="noopener">PDF <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <button type="button" aria-controls="abs-peakfocus" aria-expanded="false">
                   <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
                 </button>
-                <button class="act-btn" type="button" data-toggle="bib-peakfocus">BibTeX</button>
+                <button type="button" aria-controls="bib-peakfocus" aria-expanded="false">BibTeX</button>
               </div>
               <div id="abs-peakfocus" class="pub__drawer" hidden>
                 <p class="lang-en">
@@ -368,10 +234,10 @@
                   电力负荷峰值预测（ELPF）需要同时预测峰值出现时刻与峰值强度，是电网调度与风险管理的重要前提。本文提出统一多尺度框架 PeakFocus：(i) 统一峰值感知管线（UPAP），通过三重混合损失联合监督时序定位与强度回归，并建立容差评估协议；(ii) 多尺度混合峰值定位器（MSM-PL），通过粗细粒度级联缓解局部波动误判与时序偏移；(iii) 位置感知解码器（LAD），将峰值时刻上下文注入强度回归以抑制平滑效应。在公开 ELC 与工业级 WLEL 数据集上均显著优于现有基线。
                 </p>
               </div>
-              <div id="bib-peakfocus" class="pub__drawer pub__drawer--code" hidden>
+              <div id="bib-peakfocus" class="pub__drawer" hidden>
                 <div class="code-head">
                   <span>BibTeX</span>
-                  <button class="copy-btn" type="button" data-copy-target="bib-peakfocus-code">
+                  <button type="button" data-copy-target="bib-peakfocus-code">
                     <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
                   </button>
                 </div>
@@ -386,31 +252,28 @@
           </li>
 
           <!-- 2026 · LLM for TSA survey -->
-          <li class="pub" data-cat="preprint first">
-            <div class="pub__year">2026</div>
+          <li class="pub" data-cat="preprint">
+            <div class="pub__source">
+              <strong>TechRxiv</strong>
+              <span>2026</span>
+            </div>
             <div class="pub__body">
-              <a class="pub__title" href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">
-                Large Language Models for Time Series Analysis: Methodologies, Applications, and Emerging Challenges
-              </a>
+              <h3><a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">Large Language Models for Time Series Analysis: Methodologies, Applications, and Emerging Challenges</a></h3>
               <p class="pub__authors">
-                <span class="pub-author--me">Wangzhi Yu</span>, <span class="pub-author--advisor">Dawei Cheng</span>, Lizhao Zhu, Changjun Jiang
+                <span class="pub-author--me">Wangzhi Yu</span>, Dawei Cheng<sup>*</sup>, Lizhao Zhu, Changjun Jiang
               </p>
               <p class="pub__venue">
-                <span class="lang-en">TechRxiv preprint (v2)</span>
-                <span class="lang-zh">TechRxiv 预印本（v2 综述）</span>
+                <span class="lang-en">Preprint · Version 2</span>
+                <span class="lang-zh">预印本 · 第二版</span>
               </p>
-              <div class="pub__meta">
-                <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
-                <span class="tag"><span class="lang-en">Survey</span><span class="lang-zh">综述</span></span>
-                <span class="tag"><span class="lang-en">Preprint</span><span class="lang-zh">预印本</span></span>
-              </div>
+              <p class="pub__note"><span class="lang-en">First author · Survey</span><span class="lang-zh">第一作者 · 综述</span></p>
               <div class="pub__actions">
-                <a class="act-link" href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">TechRxiv</a>
-                <a class="act-link" href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">GitHub</a>
-                <button class="act-btn" type="button" data-toggle="abs-survey">
+                <a href="https://doi.org/10.36227/techrxiv.176703979.99494698/v2" target="_blank" rel="noopener">TechRxiv <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <button type="button" aria-controls="abs-survey" aria-expanded="false">
                   <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
                 </button>
-                <button class="act-btn" type="button" data-toggle="bib-survey">BibTeX</button>
+                <button type="button" aria-controls="bib-survey" aria-expanded="false">BibTeX</button>
               </div>
               <div id="abs-survey" class="pub__drawer" hidden>
                 <p class="lang-en">
@@ -420,10 +283,10 @@
                   本综述将大语言模型在时间序列分析（TSA）中的角色系统划分为三大范式并抽象其统一工作流：（1）基于微调的推理引擎，作为核心时序模型；（2）基于传统时序方法的增强器，作为辅助语义模块；（3）混合协作者，将大模型与轻量级模型及多智能体系统融合。进一步按底层增强机制梳理金融、交通与能源等下游应用，并深入剖析跨域泛化、隐私保护与多模态对齐等关键挑战。
                 </p>
               </div>
-              <div id="bib-survey" class="pub__drawer pub__drawer--code" hidden>
+              <div id="bib-survey" class="pub__drawer" hidden>
                 <div class="code-head">
                   <span>BibTeX</span>
-                  <button class="copy-btn" type="button" data-copy-target="bib-survey-code">
+                  <button type="button" data-copy-target="bib-survey-code">
                     <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
                   </button>
                 </div>
@@ -440,28 +303,26 @@
 
           <!-- 2024 · IDDGCN -->
           <li class="pub" data-cat="published">
-            <div class="pub__year">2024</div>
+            <div class="pub__source">
+              <strong>Information Sciences</strong>
+              <span>2024 · CCF-B</span>
+            </div>
             <div class="pub__body">
-              <a class="pub__title" href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">
-                Interactive dynamic diffusion graph convolutional network for traffic flow prediction
-              </a>
+              <h3><a href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">Interactive dynamic diffusion graph convolutional network for traffic flow prediction</a></h3>
               <p class="pub__authors">
-                <span class="pub-author--advisor">Shuai Zhang</span>, <span class="pub-author--me">Wangzhi Yu</span>, Wenyu Zhang
+                Shuai Zhang<sup>*</sup>, <span class="pub-author--me">Wangzhi Yu</span>, Wenyu Zhang
               </p>
               <p class="pub__venue">
-                <span class="lang-en">Information Sciences, vol. 677, 120938</span>
-                <span class="lang-zh">Information Sciences，第 677 卷，120938</span>
+                <span class="lang-en">Vol. 677, Article 120938</span>
+                <span class="lang-zh">第 677 卷，文章编号 120938</span>
               </p>
-              <div class="pub__meta">
-                <span class="tag">CCF-B</span>
-                <span class="tag"><span class="lang-en">22 Citations</span><span class="lang-zh">22 次引用</span></span>
-              </div>
+              <p class="pub__note"><span class="lang-en">22 citations</span><span class="lang-zh">22 次引用</span></p>
               <div class="pub__actions">
-                <a class="act-link" href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">DOI</a>
-                <button class="act-btn" type="button" data-toggle="abs-iddgcn">
+                <a href="https://doi.org/10.1016/j.ins.2024.120938" target="_blank" rel="noopener">DOI <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <button type="button" aria-controls="abs-iddgcn" aria-expanded="false">
                   <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
                 </button>
-                <button class="act-btn" type="button" data-toggle="bib-iddgcn">BibTeX</button>
+                <button type="button" aria-controls="bib-iddgcn" aria-expanded="false">BibTeX</button>
               </div>
               <div id="abs-iddgcn" class="pub__drawer" hidden>
                 <p class="lang-en">
@@ -471,10 +332,10 @@
                   为捕获交通网络中空间扩散信号的周期性、动态性以及异质时空相关性，本文提出交互式动态扩散图卷积网络（IDDGCN）：设计周期与动态扩散图卷积提取空间扩散演化特征，并引入时空交互动态图生成器全面刻画异质时空依赖。在两个真实交通流数据集上显著优于十二个基线模型。
                 </p>
               </div>
-              <div id="bib-iddgcn" class="pub__drawer pub__drawer--code" hidden>
+              <div id="bib-iddgcn" class="pub__drawer" hidden>
                 <div class="code-head">
                   <span>BibTeX</span>
-                  <button class="copy-btn" type="button" data-copy-target="bib-iddgcn-code">
+                  <button type="button" data-copy-target="bib-iddgcn-code">
                     <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
                   </button>
                 </div>
@@ -492,30 +353,27 @@
           </li>
 
           <!-- 2023 · GSTC-Unet -->
-          <li class="pub" data-cat="published first">
-            <div class="pub__year">2023</div>
+          <li class="pub" data-cat="published">
+            <div class="pub__source">
+              <strong>Expert Systems with Applications</strong>
+              <span>2023 · CCF-C</span>
+            </div>
             <div class="pub__body">
-              <a class="pub__title" href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">
-                GSTC-Unet: A U-shaped multi-scaled spatiotemporal graph convolutional network with channel self-attention mechanism for traffic flow forecasting
-              </a>
+              <h3><a href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">GSTC-Unet: A U-shaped multi-scaled spatiotemporal graph convolutional network with channel self-attention mechanism for traffic flow forecasting</a></h3>
               <p class="pub__authors">
-                <span class="pub-author--me">Wangzhi Yu</span>, Xiaoling Huang, Yilei Qiu, <span class="pub-author--advisor">Shuai Zhang</span>, Qinjie Chen
+                <span class="pub-author--me">Wangzhi Yu</span>, Xiaoling Huang, Yilei Qiu, Shuai Zhang<sup>*</sup>, Qinjie Chen
               </p>
               <p class="pub__venue">
-                <span class="lang-en">Expert Systems with Applications, vol. 232, 120724</span>
-                <span class="lang-zh">Expert Systems with Applications，第 232 卷，120724</span>
+                <span class="lang-en">Vol. 232, Article 120724</span>
+                <span class="lang-zh">第 232 卷，文章编号 120724</span>
               </p>
-              <div class="pub__meta">
-                <span class="tag tag--first"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
-                <span class="tag">CCF-C</span>
-                <span class="tag"><span class="lang-en">23 Citations</span><span class="lang-zh">23 次引用</span></span>
-              </div>
+              <p class="pub__note"><span class="lang-en">First author · 23 citations</span><span class="lang-zh">第一作者 · 23 次引用</span></p>
               <div class="pub__actions">
-                <a class="act-link" href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">DOI</a>
-                <button class="act-btn" type="button" data-toggle="abs-gstc">
+                <a href="https://doi.org/10.1016/j.eswa.2023.120724" target="_blank" rel="noopener">DOI <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+                <button type="button" aria-controls="abs-gstc" aria-expanded="false">
                   <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
                 </button>
-                <button class="act-btn" type="button" data-toggle="bib-gstc">BibTeX</button>
+                <button type="button" aria-controls="bib-gstc" aria-expanded="false">BibTeX</button>
               </div>
               <div id="abs-gstc" class="pub__drawer" hidden>
                 <p class="lang-en">
@@ -525,10 +383,10 @@
                   本文提出面向交通流预测的 U 型多尺度时空图卷积网络 GSTC-Unet：结合因果卷积与转置卷积构建时序编解码器以缓解长程序列梯度问题，引入通道自注意力机制挖掘通道间隐式细粒度依赖，并通过 U 型多尺度时空图卷积充分捕捉多尺度时空关联。在两个真实数据集上的实验验证了显著的预测优势。
                 </p>
               </div>
-              <div id="bib-gstc" class="pub__drawer pub__drawer--code" hidden>
+              <div id="bib-gstc" class="pub__drawer" hidden>
                 <div class="code-head">
                   <span>BibTeX</span>
-                  <button class="copy-btn" type="button" data-copy-target="bib-gstc-code">
+                  <button type="button" data-copy-target="bib-gstc-code">
                     <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
                   </button>
                 </div>
@@ -545,116 +403,78 @@
             </div>
           </li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <!-- Selected Open-Source Projects -->
-      <section id="projects" class="section">
-        <div class="section__head">
-          <h2 class="section__title">
-            <span class="lang-en">Selected Open-Source Projects</span>
-            <span class="lang-zh">代表性开源项目</span>
-          </h2>
-        </div>
-
-        <div class="project-grid">
-          <a class="proj-card" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
-            <div class="proj-card__top">
-              <span class="proj-card__name">FinPeak</span>
-              <span class="proj-card__badge">AAAI 2027</span>
-            </div>
-            <p class="proj-card__desc">
-              <span class="lang-en">Official project repository for Financial Peak–Valley Forecasting with an opportunity-risk-aware selection protocol.</span>
-              <span class="lang-zh">AAAI 2027 论文 FinPeak 官方主页仓库：金融峰谷双头预测框架与机会—风险感知选股协议。</span>
-            </p>
+    <section id="projects" class="wrap block split">
+      <h2><span class="lang-en">Open source</span><span class="lang-zh">开源项目</span></h2>
+      <ul class="projects" role="list">
+        <li>
+          <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
+            <h3>FinPeak</h3>
+            <p class="lang-en">Our AAAI 2027 project on financial peak–valley forecasting and stock selection.</p>
+            <p class="lang-zh">AAAI 2027 论文项目，研究金融峰谷预测与兼顾机会和风险的选股方法。</p>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
-
-          <a class="proj-card" href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">
-            <div class="proj-card__top">
-              <span class="proj-card__name">awesome-time-series-forecasting</span>
-              <span class="proj-card__badge">Survey</span>
-            </div>
-            <p class="proj-card__desc">
-              <span class="lang-en">Curated collection of time series forecasting and LLM-for-TSA papers, benchmarks, and open-source implementations.</span>
-              <span class="lang-zh">持续维护的时间序列预测与大语言模型时序分析精选论文、基准与代码合集。</span>
-            </p>
+        </li>
+        <li>
+          <a href="https://github.com/TongjiFinLab/awesome-time-series-forecasting" target="_blank" rel="noopener">
+            <h3>awesome-time-series-forecasting</h3>
+            <p class="lang-en">Papers, benchmarks and code for forecasting and large language models in time series analysis.</p>
+            <p class="lang-zh">时间序列预测和大语言模型时序分析的论文、评测基准与开源代码合集。</p>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
-
-          <a class="proj-card" href="https://github.com/Yuwangzhi/codex-pulse" target="_blank" rel="noopener">
-            <div class="proj-card__top">
-              <span class="proj-card__name">codex-pulse</span>
-              <span class="proj-card__badge">macOS</span>
-            </div>
-            <p class="proj-card__desc">
-              <span class="lang-en">Native macOS menu bar monitor tracking quotas, tokens, and tasks across Codex/GPT, Claude, Grok, and DeepSeek.</span>
-              <span class="lang-zh">原生 macOS 菜单栏工具，实时监控 Codex/GPT、Claude、Grok 与 DeepSeek 额度、Token 与任务状态。</span>
-            </p>
+        </li>
+        <li>
+          <a href="https://github.com/Yuwangzhi/codex-pulse" target="_blank" rel="noopener">
+            <h3>codex-pulse</h3>
+            <p class="lang-en">A macOS menu bar app that tracks quotas, tokens and tasks across Codex, GPT, Claude, Grok and DeepSeek.</p>
+            <p class="lang-zh">在 macOS 菜单栏查看 Codex、GPT、Claude、Grok 和 DeepSeek 的额度、Token 用量与任务状态。</p>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
-
-          <a class="proj-card" href="https://github.com/Yuwangzhi/paper-reading-skills" target="_blank" rel="noopener">
-            <div class="proj-card__top">
-              <span class="proj-card__name">paper-reading-skills</span>
-              <span class="proj-card__badge">AI Skills</span>
-            </div>
-            <p class="proj-card__desc">
-              <span class="lang-en">Agent skills for deep academic paper reading: bilingual annotated HTML reader and interactive Socratic tutor.</span>
-              <span class="lang-zh">面向深度学术精读的 AI Agent 技能集：英中双栏批注 HTML 精读页生成与交互式论文带读。</span>
-            </p>
+        </li>
+        <li>
+          <a href="https://github.com/Yuwangzhi/paper-reading-skills" target="_blank" rel="noopener">
+            <h3>paper-reading-skills</h3>
+            <p class="lang-en">AI skills for reading papers with side-by-side English and Chinese annotations and a Socratic tutor.</p>
+            <p class="lang-zh">用于论文精读的 AI 技能，支持中英双栏批注与苏格拉底式问答。</p>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
-        </div>
-      </section>
+        </li>
+      </ul>
+    </section>
 
-      <!-- Contact -->
-      <section id="contact" class="section">
-        <div class="section__head">
-          <h2 class="section__title">
-            <span class="lang-en">Contact</span>
-            <span class="lang-zh">联系方式</span>
-          </h2>
+    <section id="contact" class="block">
+      <div class="wrap split">
+        <h2><span class="lang-en">Contact</span><span class="lang-zh">联系方式</span></h2>
+        <div>
+          <div class="email">
+            <a href="mailto:wangzhiy@tongji.edu.cn" id="email-address">wangzhiy@tongji.edu.cn</a>
+            <button type="button" data-copy-target="email-address" aria-label="Copy email address">
+              <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+            </button>
+          </div>
+          <p class="lang-en">Jiading Campus, Tongji University, Shanghai, China</p>
+          <p class="lang-zh">中国上海，同济大学嘉定校区</p>
+          <div class="contact-links">
+            <a href="https://scholar.google.com/citations?user=VDft85IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener"><span class="lang-en">Prof. Dawei Cheng</span><span class="lang-zh">程大伟教授</span> <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="contact-card">
-          <ul class="contact-list" role="list">
-            <li>
-              <span class="contact__k"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></span>
-              <span class="contact__v">
-                <a href="mailto:wangzhiy@tongji.edu.cn">wangzhiy@tongji.edu.cn</a>
-                <button class="inline-copy" type="button" data-copy-text="wangzhiy@tongji.edu.cn">
-                  <span class="lang-en">Copy</span><span class="lang-zh">复制</span>
-                </button>
-              </span>
-            </li>
-            <li>
-              <span class="contact__k">GitHub</span>
-              <span class="contact__v"><a href="https://github.com/Yuwangzhi" target="_blank" rel="noopener">github.com/Yuwangzhi</a></span>
-            </li>
-            <li>
-              <span class="contact__k"><span class="lang-en">Scholar</span><span class="lang-zh">谷歌学术</span></span>
-              <span class="contact__v"><a href="https://scholar.google.com/citations?user=VDft85IAAAAJ&hl=en" target="_blank" rel="noopener">Wangzhi Yu (Google Scholar)</a></span>
-            </li>
-            <li>
-              <span class="contact__k"><span class="lang-en">Lab</span><span class="lang-zh">课题组</span></span>
-              <span class="contact__v"><a href="https://github.com/TongjiFinLab" target="_blank" rel="noopener">TongjiFinLab</a> · <a href="https://cs1.tongji.edu.cn/~dawei/" target="_blank" rel="noopener"><span class="lang-en">Prof. Dawei Cheng</span><span class="lang-zh">程大伟教授主页</span></a></span>
-            </li>
-            <li class="contact-list__wide">
-              <span class="contact__k"><span class="lang-en">Location</span><span class="lang-zh">地址</span></span>
-              <span class="contact__v"><span class="lang-en">Jiading Campus, Tongji University, Shanghai, China</span><span class="lang-zh">中国 · 上海市 同济大学嘉定校区</span></span>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <footer class="footer">
-    <p>
-      © <span id="year">2026</span>
-      <span class="lang-en">Wangzhi Yu · Tongji University · Hosted on GitHub Pages</span>
-      <span class="lang-zh">余望之 · 同济大学 · 托管于 GitHub Pages</span>
-    </p>
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year">2026</span> <span class="lang-en">Wangzhi Yu</span><span class="lang-zh">余望之</span> · GitHub Pages</p>
+      <a href="#top"><span class="lang-en">Back to top</span><span class="lang-zh">回到顶部</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 12 5l7 7M12 5v15"/></svg>
+      </a>
+    </div>
   </footer>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="script.js"></script>
+  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

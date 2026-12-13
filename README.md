@@ -1,35 +1,24 @@
-# Wangzhi Yu — Academic Homepage
+# Wangzhi Yu — Academic homepage
 
-Personal academic homepage for **Wangzhi Yu (余望之)**, Ph.D. Student at Tongji University.
+[Wangzhi Yu (余望之)](https://yuwangzhi.github.io/) is a Ph.D. student at Tongji University.
 
-- **Live site:** https://yuwangzhi.github.io
-
-A single-page, dependency-free static site (plain HTML + CSS + vanilla JS) designed in an editorial academic style — warm paper ivory (`#f8f7f3`), refined serif display typography, Tongji/FinPeak burgundy accent (`#8b2332`), instant **EN / 中文** bilingual switching, manual + system Light/Dark theme support, publication filtering, collapsible bilingual abstracts, and one-click BibTeX & email copy. Zero external font or CDN dependencies for fast loading worldwide.
-
-## Structure
-
-```text
-.
-├── index.html      # Bilingual (EN / 中文) page content & structured sections
-├── styles.css      # Editorial design tokens, responsive layout & light/dark themes
-├── script.js       # Language toggle, theme toggle, publication filters, BibTeX/email copy & scroll-spy
-├── favicon.svg     # "WY" monogram
-├── assets/
-│   └── avatar.jpg  # Profile photo
-└── .nojekyll       # Serve static files directly on GitHub Pages
-```
-
-## How to update
-
-- **Photo:** replace `assets/avatar.jpg` (a square image works best; focal crop can be tuned via `.avatar-frame img` in `styles.css`).
-- **News & Publications:** edit entries in `index.html` (provide both `.t-en` and `.t-zh` spans for bilingual parity, and set `data-category="published"` or `data-category="preprint"` on publication cards).
-- **Colors / typography:** customize the CSS custom properties at the top of `styles.css`.
-
-Push to `main` and GitHub Pages redeploys automatically.
+The single-page site uses system fonts, black and white surfaces, blue links and a static illustration of peaks and valleys. It runs directly on GitHub Pages with no build step or external dependencies.
 
 ## Local preview
 
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
+From the repository root, run
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
+
+Open [English](http://127.0.0.1:8000/?lang=en) or [中文](http://127.0.0.1:8000/?lang=zh). The page follows the system appearance until the visitor selects a theme. Language and theme selections are saved locally when browser storage is available.
+
+## Editing
+
+- **Content** — Update the matching `.lang-en` and `.lang-zh` text in `index.html`.
+- **Publications** — Copy an existing `.pub` entry. Set `data-cat` to `published` or `preprint`. Give each abstract, BibTeX panel and code block a unique ID. Update the corresponding `aria-controls` and `data-copy-target` values.
+- **Appearance** — Edit the theme variables and responsive rules in `styles.css`. The profile photo is `assets/avatar.jpg`, the decorative line art is `assets/wave.svg` and the tab icon is `favicon.svg`.
+- **Interactions** — `script.js` handles navigation, preferences, publication filters, expandable details and copying. The small script in the page head applies preferences before the first paint.
+
+Pushing to `main` deploys the public site through GitHub Pages. Keep `.nojekyll` in the repository root.
