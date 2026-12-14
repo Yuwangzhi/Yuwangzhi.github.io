@@ -254,6 +254,8 @@ h1 small { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 
   line-height: 1.65;
   margin-block: 12px;
 }
+.pub__drawer > div > p + p { margin-top: .8em; }
+.pub__city { white-space: nowrap; }
 .code-head { display: flex; align-items: center; justify-content: space-between; font-weight: 500; }
 .code-head button { font-size: 15px; min-height: 38px; }
 pre {

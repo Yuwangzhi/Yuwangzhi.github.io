@@ -134,8 +134,8 @@
         <ul class="news-list" role="list">
           <li>
             <time datetime="2026-12"><span class="lang-en">Dec 2026</span><span class="lang-zh">2026 年 12 月</span></time>
-            <p class="lang-en"><a class="news-paper" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak</a> was accepted to the <strong>AAAI 2027</strong> main track (13.2% acceptance rate).</p>
-            <p class="lang-zh"><a class="news-paper" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak</a> 获 <strong>AAAI 2027</strong> 主会录用，录用率为 13.2%。</p>
+            <p class="lang-en"><a class="news-paper" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak</a> was accepted to the <strong>AAAI 2027</strong> Main Technical Track (13.2% acceptance rate).</p>
+            <p class="lang-zh"><a class="news-paper" href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak</a> 获 <strong>AAAI 2027</strong> 主会录用（录用率 13.2%）。</p>
           </li>
           <li>
             <time datetime="2026-05"><span class="lang-en">May 2026</span><span class="lang-zh">2026 年 5 月</span></time>
@@ -165,19 +165,19 @@
           </p>
           <ol class="pubs" role="list">
             <!-- 2027 · FinPeak -->
-            <li class="pub" data-cat="published">
+            <li id="finpeak" class="pub" data-cat="published">
               <button class="figure" data-image="assets/finpeak.webp" data-title="FinPeak" aria-haspopup="dialog" type="button">
-                <img src="assets/finpeak-small.webp" alt="" loading="lazy" width="184" height="118"/>
-                <span class="sr lang-en">Enlarge figure for FinPeak</span>
-                <span class="sr lang-zh">放大查看 FinPeak 论文配图</span>
+                <img src="assets/finpeak-small.webp" alt="" loading="lazy" width="480" height="306"/>
+                <span class="sr lang-en">Enlarge the FinPeak framework diagram</span>
+                <span class="sr lang-zh">放大查看 FinPeak 框架图</span>
               </button>
               <div class="pub__body">
                 <h3><a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak–Valley Forecasting</a></h3>
                 <p class="pub__authors">
-                  <span class="pub-author--me">Wangzhi Yu</span>, Peng Zhu, Kerun Zhu, Junsong Yuan, Dawei Cheng<sup>*</sup>
+                  <span class="pub-author--me">Wangzhi Yu</span>, Peng&nbsp;Zhu, Kerun&nbsp;Zhu, Junsong&nbsp;Yuan, Dawei&nbsp;Cheng<sup>*</sup>
                 </p>
                 <div class="metadata">
-                  <p class="venue"><strong>AAAI 2027 · CCF-A</strong> · <span class="lang-en">Main track · Accepted (13.2%)</span><span class="lang-zh">主会录用（13.2%）</span></p>
+                  <p class="venue"><strong>AAAI 2027 · CCF-A</strong> · <span class="lang-en">Main Technical Track · Accepted (13.2%)</span><span class="lang-zh">主会录用（13.2%）</span></p>
                   <p class="pub__note"><span class="lang-en">First author</span><span class="lang-zh">第一作者</span></p>
                 </div>
                 <div class="pub__actions">
@@ -185,15 +185,34 @@
                   <button type="button" aria-controls="abs-finpeak" aria-expanded="false">
                     <span class="lang-en">Abstract</span><span class="lang-zh">摘要</span>
                   </button>
+                  <button type="button" aria-controls="aff-finpeak" aria-expanded="false">
+                    <span class="lang-en">Affiliations</span><span class="lang-zh">作者单位</span>
+                  </button>
                   <button type="button" aria-controls="bib-finpeak" aria-expanded="false">BibTeX</button>
                 </div>
                 <div id="abs-finpeak" class="pub__drawer" hidden>
-                  <p class="lang-en">
-                    Financial time series forecasting is a fundamental and challenging task, and existing methods largely fall into two categories: stock price movement or trend forecasting and stock price return forecasting. However, both categories compress the entire holding window into a single label or endpoint value, ignoring the two quantities that matter most, namely the intra-window peak and valley. We propose FinPeak, a dual-head framework, to address this problem: (i) we formulate Financial Peak–Valley Forecasting (FPVF) to jointly predict intra-window peak and valley as paired targets; (ii) we apply a shared Transformer encoder with a dual-head MLP decoder to output upside and downside ranking scores; and (iii) we introduce an opportunity-risk-aware protocol (peak neutralization, valley penalty, and valley filter) to form the final TopK portfolio. Experiments on CSI300, NASDAQ100, and CSI500 demonstrate consistent gains in return and risk-adjusted performance.
-                  </p>
-                  <p class="lang-zh">
-                    现有金融时间序列预测主要分为价格涨跌/趋势分类与终点收益回归两类，均将整个持有窗口压缩为单一标签或终点值，忽略了选股时最关键的两个量——窗口内峰值（可达最大上行）与窗口内谷值（必须承受的最深回撤）。本文提出双头框架 FinPeak：(i) 提出金融峰谷预测（FPVF）任务，将窗口内峰值与谷值作为成对目标联合监督；(ii) 采用共享 Transformer 编码器与双头 MLP 解码器，分别生成刻画机会的峰值分数与刻画风险的谷值分数；(iii) 提出包含峰值中性化、谷值惩罚与谷值过滤的机会—风险感知协议构建 TopK 组合。在 CSI300、NASDAQ100 与 CSI500 上的实验表明，FinPeak 显著提升了收益与风险调整表现。
-                  </p>
+                  <div class="lang-en" lang="en">
+                    <p>Financial time series forecasting is a fundamental and challenging task, and existing methods largely fall into two categories, stock price movement or trend forecasting and stock price return forecasting. However, both categories compress the entire holding window into a single label or endpoint value, and thus ignore the two quantities that matter most, namely the intra-window peak and valley. The intra-window peak is the largest upside a position can realize; the intra-window valley is the deepest drawdown the account must survive. Jointly forecasting both quantities is therefore especially important for controlling opportunity and risk at the moment of stock selection. We propose FinPeak, a dual-head framework, to address the above peak–valley forecasting problem.</p>
+                    <p>(i) We propose a new task named Financial Peak–Valley Forecasting (FPVF), which jointly forecasts the intra-window peak and valley as paired targets, thus carrying both the opportunity and the risk of the holding window. (ii) We apply a Transformer encoder to a dual-head framework, generating the peak and valley scores for the largest upside and the deepest drawdown, respectively. (iii) We propose an opportunity-risk-aware protocol, including peak neutralization, a valley penalty, and a valley filter, which converts the two scores into the final TopK portfolio.</p>
+                    <p>On both Chinese and US stock markets, experiments show that the proposed task supports more effective stock selection than traditional stock price movement, trend, and return forecasting, and that FinPeak improves return and risk-adjusted performance over strong forecasting baselines across markets.</p>
+                  </div>
+                  <div class="lang-zh" lang="zh-CN">
+                    <p>金融时间序列预测是一项基础而具有挑战性的任务，现有方法大体分为两类：股票价格运动或趋势预测，以及股票价格收益预测。然而，这两类方法都将整个持有窗口压缩为单一标签或终点值，从而忽略了最关键的两个量，即窗口内峰值与谷值。窗口内峰值是头寸能够实现的最大上行，窗口内谷值是账户必须承受的最深回撤；因此在选股时刻联合预测这两个量，对于同时控制机会与风险尤为重要。本文提出双头框架 FinPeak 来解决上述峰谷预测问题。</p>
+                    <p>(i) 提出一项名为金融峰谷预测（Financial Peak–Valley Forecasting，FPVF）的新任务，将窗口内峰值和谷值作为成对目标进行联合预测，从而同时承载持有窗口内的机会与风险。(ii) 将 Transformer 编码器应用于双头框架，分别生成刻画最大上行的峰值分数与刻画最深回撤的谷值分数。(iii) 提出一种机会—风险感知协议，包含峰值中性化、谷值惩罚与谷值过滤三个步骤，将两个分数转化为最终 TopK 组合。</p>
+                    <p>在中国与美国股票市场上的实验表明，相比传统的股票价格运动、趋势与收益预测，所提任务支持更有效的选股，且 FinPeak 在跨市场评估中相较强预测基线同时提升了收益与风险调整表现。</p>
+                  </div>
+                </div>
+                <div id="aff-finpeak" class="pub__drawer" hidden>
+                  <div class="lang-en" lang="en">
+                    <p><strong>Wangzhi Yu, Kerun&nbsp;Zhu, Junsong&nbsp;Yuan, Dawei&nbsp;Cheng</strong><br>School of Computer Science and Technology, Tongji University, Shanghai, China</p>
+                    <p><strong>Peng&nbsp;Zhu</strong><br>School of Computing and Artificial Intelligence, Shanghai Lixin University of Accounting and Finance, Shanghai, China</p>
+                    <p>Corresponding author: Dawei&nbsp;Cheng</p>
+                  </div>
+                  <div class="lang-zh" lang="zh-CN">
+                    <p><strong>Wangzhi Yu、Kerun&nbsp;Zhu、Junsong&nbsp;Yuan、Dawei&nbsp;Cheng</strong><br>同济大学计算机科学与技术学院，<span class="pub__city">中国上海</span></p>
+                    <p><strong>Peng&nbsp;Zhu</strong><br>上海立信会计金融学院计算机与人工智能学院，<span class="pub__city">中国上海</span></p>
+                    <p>通讯作者：Dawei&nbsp;Cheng</p>
+                  </div>
                 </div>
                 <div id="bib-finpeak" class="pub__drawer" hidden>
                   <div class="code-head">
@@ -203,7 +222,7 @@
                     </button>
                   </div>
                   <pre id="bib-finpeak-code">@inproceedings{yu2027finpeak,
-  title     = {FinPeak: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak--Valley Forecasting},
+  title     = {{FinPeak}: A Dual-Head Framework with an Opportunity-Risk-Aware Protocol for Financial Peak--Valley Forecasting},
   author    = {Yu, Wangzhi and Zhu, Peng and Zhu, Kerun and Yuan, Junsong and Cheng, Dawei},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year      = {2027}
@@ -421,8 +440,8 @@
           <li>
             <a href="https://github.com/Yuwangzhi/FinPeak" target="_blank" rel="noopener">
               <h3>FinPeak</h3>
-              <p class="lang-en">Our AAAI 2027 project on financial peak–valley forecasting and stock selection.</p>
-              <p class="lang-zh">AAAI 2027 论文项目，研究金融峰谷预测与兼顾机会和风险的选股方法。</p>
+              <p class="lang-en">FinPeak ranks stocks by their potential upside and downside over the next five trading days. The AAAI 2027 results are available now; code will follow.</p>
+              <p class="lang-zh">FinPeak 联合预测未来五个交易日内的最大涨幅与最大跌幅，用于选股。项目页已公开 AAAI 2027 论文的实验结果，代码正在整理中。</p>
               <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
             </a>
           </li>
